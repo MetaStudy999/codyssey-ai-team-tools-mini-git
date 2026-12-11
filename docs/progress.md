@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 13장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 13장 중 제1~10장 작성 (10/13); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/13; 제10장 CLI 통합 8/8 PASS; 최종 인수·사용자 환경 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 13장 중 제1~11장 작성 (11/13); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 11/13; 통합 시험 8/8 PASS, 100/1000개 커밋 실측; 사용자 환경 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -90,3 +90,9 @@
 - [교안](chapters/10-cli-repl-and-errors.md) · [실습](labs/10-cli-repl-and-errors.md): 작성 완료.
 - CLI 통합 8/8 PASS, E01/E06 연결. 최소 버전 및 최종 인수·사용자 숙달 NOT_VERIFIED.
 - 원문·추적표 유지. 다음: 제11장. 통합 실습 및 검증.
+
+## 현행 제11장 작성 기록
+
+- [교안](chapters/11-integration-and-verification.md) · [실습](labs/11-integration-and-verification.md): 작성 완료.
+- 통합 8/8 PASS, 100/1000개 커밋 실측. 평가 ID B5-2-E03, B5-2-E04, B5-2-E05, B5-2-E06, B5-2-E15, B5-2-E16, B5-2-E17, B5-2-E20. 최소 버전·최종 인수·사용자 숙달 NOT_VERIFIED.
+- 다음: 제12장. 선택 과제: 비교·병합·정렬 성능.

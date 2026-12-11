@@ -157,6 +157,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제11장. 통합 실습 및 검증
 
+[제11장 따라하기 교안](docs/chapters/11-integration-and-verification.md) · [제11장 실습](docs/labs/11-integration-and-verification.md) — 통합 시험 8/8 PASS, 10배 입력 실측, 최종 인수 미검증.
+
 - 11.1 INIT부터 분기 커밋·LOG·탐색·검색·정렬 시나리오
 - 11.2 최단 경로 동률·중복 해시·오류·경계 사례
 - 11.3 소스의 금지 API·모듈·주석 검토
