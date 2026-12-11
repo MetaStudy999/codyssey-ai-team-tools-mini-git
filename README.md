@@ -166,6 +166,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제12장. 선택 과제: 비교·병합·정렬 성능
 
+[제12장 따라하기 교안](docs/chapters/12-optional-diff-merge-and-sorting.md) · [제12장 실습](docs/labs/12-optional-diff-merge-and-sorting.md) — 선택 6/6 및 기존 통합 8/8 PASS, 실제 인수 미검증.
+
 - 12.1 Diff 줄 단위 추가·삭제·공통 출력
 - 12.2 Merge와 두 부모 커밋 생성
 - 12.3 정렬 알고리즘 2종 이상 구현 및 입력 크기별 시간 비교
