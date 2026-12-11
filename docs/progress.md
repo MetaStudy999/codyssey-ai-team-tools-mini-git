@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 13장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 13장 중 제1~12장 작성 (12/13); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 12/13; 선택 6/6 및 기존 통합 8/8 PASS, 정렬 실측; 실제 인수 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | COMPLETE | 현행 13장 중 제1~13장 작성 완료 (13/13); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 13/13 작성 완료; CLI 프로세스 3/3 및 회귀 14/14 PASS; 실제 제출 및 인수 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -102,3 +102,9 @@
 - [교안](chapters/12-optional-diff-merge-and-sorting.md) · [실습](labs/12-optional-diff-merge-and-sorting.md): 작성 완료.
 - 선택 6/6 및 기존 통합 8/8 PASS. 정렬 100/500/1000개 실측. E15/E17 보충 근거, 새 필수 항목 없음.
 - 다음: 제13장. 제출물 및 기술 설명 정리. 실제 사용자 숙달 NOT_VERIFIED.
+
+## 현행 제13장 작성 기록
+
+- [교안](chapters/13-deliverables-and-technical-explanation.md) · [실습](labs/13-deliverables-and-technical-explanation.md): 작성 완료. 전체 13/13장 완료.
+- 신규 CLI 프로세스 3/3 및 기존 회귀 14/14 PASS. 공식 E11 연결, 이전 문항 복습 안내. 원문·추적표 보존.
+- 실제 제출·최소 Python 버전·사용자 숙달 NOT_VERIFIED. 다음: 실제 검증 및 근거 확보(07). 추가 장은 작성하지 않는다.

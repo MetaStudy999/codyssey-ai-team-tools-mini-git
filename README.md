@@ -175,6 +175,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제13장. 제출물 및 기술 설명 정리
 
+[제13장 따라하기 교안](docs/chapters/13-deliverables-and-technical-explanation.md) · [제13장 실습](docs/labs/13-deliverables-and-technical-explanation.md) — 신규 3/3 및 기존 14/14 PASS, 전체 교안 13/13장 완료, 실제 인수 미검증.
+
 - 13.1 엔트리 포인트와 README 실행 방법
 - 13.2 필수 명령·자료구조·검증 결과 정리
 - 13.3 알고리즘 선택·복잡도·대안·한계 설명
