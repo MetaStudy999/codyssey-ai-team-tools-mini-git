@@ -148,6 +148,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제10장. CLI·REPL 및 오류 표준
 
+[제10장 따라하기 교안](docs/chapters/10-cli-repl-and-errors.md) · [제10장 실습](docs/labs/10-cli-repl-and-errors.md) — CLI 통합 시험 8/8 PASS, 최종 인수 미검증.
+
 - 10.1 mini-git> 반복 입력·파싱·exit/quit
 - 10.2 명령어 대소문자·공백·따옴표 처리
 - 10.3 --author 및 --sort-by 옵션 처리
