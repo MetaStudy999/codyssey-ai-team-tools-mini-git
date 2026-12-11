@@ -112,6 +112,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제6장. 최단 경로 탐색
 
+[제6장 따라하기 교안](docs/chapters/06-shortest-path-search.md) · [제6장 실습](docs/labs/06-shortest-path-search.md) — 독립 시험 10/10 PASS, 전체 통합 미검증.
+
 - 6.1 무방향 간선과 너비 우선 탐색(BFS)
 - 6.2 PATH 및 간선 수 최소 경로
 - 6.3 복수 최단 경로의 경로 문자열 사전순 선택
