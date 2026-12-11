@@ -68,6 +68,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제1장. 미션 이해와 버전 관리 원리
 
+[제1장 따라하기 교안](docs/chapters/01-mission-and-version-control.md) · [제1장 실습](docs/labs/01-mission-and-version-control.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 1.1 Git과 Mini Git의 차이 및 필수 제출물
 - 1.2 커밋·브랜치·HEAD·해시·메타데이터 개념
 - 1.3 방향성 비순환 그래프(DAG)와 학습 목표
