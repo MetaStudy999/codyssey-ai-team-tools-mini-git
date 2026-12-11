@@ -130,6 +130,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제8장. 역색인 기반 검색
 
+[제8장 따라하기 교안](docs/chapters/08-inverted-index-search.md) · [제8장 실습](docs/labs/08-inverted-index-search.md) — 독립 시험 10/10 PASS, 전체 통합 미검증.
+
 - 8.1 키워드 split/lower 정규화와 작성자 인덱스
 - 8.2 커밋 시 keyword/author 역색인 갱신
 - 8.3 SEARCH 및 SEARCH --author 구현
