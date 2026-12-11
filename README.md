@@ -76,6 +76,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제2장. 개발환경과 시스템 설계
 
+[제2장 따라하기 교안](docs/chapters/02-environment-and-system-design.md) · [제2장 실습](docs/labs/02-environment-and-system-design.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 2.1 Python 3.10 이상 및 실행 환경 확인
 - 2.2 저장소·명령 파서·탐색/정렬/색인 모듈 설계
 - 2.3 기본 자료형 허용 및 그래프/정렬 라이브러리 제한
