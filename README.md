@@ -121,6 +121,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제7장. 조상 커밋 탐색
 
+[제7장 따라하기 교안](docs/chapters/07-ancestor-search.md) · [제7장 실습](docs/labs/07-ancestor-search.md) — 독립 시험 10/10 PASS, 전체 통합 미검증.
+
 - 7.1 부모 방향 탐색과 도달 가능한 조상
 - 7.2 깊이 우선 또는 너비 우선 탐색 및 방문 관리
 - 7.3 ANCESTORS 중복·누락 방지
