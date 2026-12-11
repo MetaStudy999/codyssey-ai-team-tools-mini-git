@@ -103,6 +103,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제5장. 그래프 구조와 부모 우선 로그
 
+[제5장 따라하기 교안](docs/chapters/05-graph-and-parent-first-log.md) · [제5장 실습](docs/labs/05-graph-and-parent-first-log.md) — 독립 시험 9/9 PASS, 통합·사용자 환경 미검증.
+
 - 5.1 그래프 방향 및 부모·자식 관계
 - 5.2 위상 정렬 성격의 부모 우선 출력
 - 5.3 LOG의 hash/author/timestamp/message 표시
