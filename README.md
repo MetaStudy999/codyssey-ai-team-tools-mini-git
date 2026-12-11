@@ -139,6 +139,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제9장. 정렬 알고리즘 직접 구현
 
+[제9장 따라하기 교안](docs/chapters/09-manual-sorting.md) · [제9장 실습](docs/labs/09-manual-sorting.md) — 독립 정렬 시험 10/10 PASS, 전체 통합 미검증.
+
 - 9.1 정렬·비교 기준·안정성 개념
 - 9.2 sorted()/list.sort() 없이 알고리즘 구현
 - 9.3 LOG --sort-by=date/author 및 동률 규칙
