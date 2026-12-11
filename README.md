@@ -94,6 +94,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제4장. 초기화·브랜치·커밋 명령 구현
 
+[제4장 따라하기 교안](docs/chapters/04-init-branch-commit.md) · [제4장 실습](docs/labs/04-init-branch-commit.md) — 독립 시험 9/9 PASS, 통합·사용자 환경 미검증.
+
 - 4.1 INIT 및 main/HEAD/현재 사용자 초기화
 - 4.2 BRANCH와 SWITCH의 포인터 이동
 - 4.3 COMMIT 생성 및 부모·브랜치·역색인 갱신
