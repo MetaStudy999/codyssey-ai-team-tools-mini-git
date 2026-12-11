@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 13장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 13장 중 제1~2장 작성 (2/13); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 2/13; 실제 구현 및 사용자 환경 실행 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 13장 중 제1~3장 작성 (3/13); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 3/13; 제3장 독립 저장소 예제 9/9 PASS; 제품 통합·사용자 실행 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -36,3 +36,10 @@
 - [교안](chapters/02-environment-and-system-design.md) · [실습](labs/02-environment-and-system-design.md): 작성 완료.
 - 관련 기초·설계 평가 ID: B5-2-E01, B5-2-E02, B5-2-E07, B5-2-E08, B5-2-E09, B5-2-E10, B5-2-E11, B5-2-E12, B5-2-E15, B5-2-E16. 기존 추적표 및 공식 원문 유지.
 - 실제 구현·사용자 환경 실행·증거·학습자 숙달: NOT_VERIFIED. 다음: 제3장. 커밋 노드와 저장소 자료구조.
+
+## 현행 제3장 작성 기록
+
+- [교안](chapters/03-commit-node-and-repository.md) · [실습](labs/03-commit-node-and-repository.md): 작성 완료.
+- 독립 예제 Python 3.13.5 시험 9/9 PASS, 코드 해시 및 조건은 실습 문서에 기록.
+- B5-2-E01/E02/E07/E08/E11/E12/E17/E20 연계. 원문·추적표 유지. 실제 CLI·브랜치 갱신·그래프 탐색·역색인·사용자 숙달 NOT_VERIFIED.
+- 다음: 제4장. 초기화·브랜치·커밋 명령 구현.

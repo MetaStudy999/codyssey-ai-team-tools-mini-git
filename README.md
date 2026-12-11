@@ -85,6 +85,8 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 
 ### 제3장. 커밋 노드와 저장소 자료구조
 
+[제3장 따라하기 교안](docs/chapters/03-commit-node-and-repository.md) · [제3장 실습](docs/labs/03-commit-node-and-repository.md) — 독립 예제 9/9 PASS, 사용자 환경·통합 미검증.
+
 - 3.1 hash/message/author/timestamp/parents 설계
 - 3.2 세션 내 고유 해시 생성 및 충돌 방지
 - 3.3 키-값 조회·브랜치·현재 사용자 상태 분리
