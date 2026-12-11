@@ -193,7 +193,7 @@ DAG 검토: 기존 노드만 부모가 될 수 있으므로 새 노드에서 부
 - 명령: python3 -m unittest -v test_linked_list test_repository (두 미션 독립 시험 합산).
 - 실제 결과: 본 미션 9개 시험 모두 ok, 합산 19개 시험 OK.
 - SHA-256: repository.py 3d925fb3eed830725fcd71f56ae47349f416d72af3b3ca22673b9e3b470b2e85
-- SHA-256: test_repository.py 5081d96c119cc662872ff8595a140f58c9603988f109a8fe5e5414ca9e28e
+- SHA-256: test_repository.py 5081d96c119cc662872ff8595a140f58c48b9603988f109a8fe5e5414ca9e28e
 - Python 3.10 실제 실행, 사용자 환경 및 명령/검색/그래프 통합은 미검증이다.
 
 오류 대응: ModuleNotFoundError는 파일 위치를 확인한다. unknown parent는 부모를 먼저 추가한다. 시간대 오류는 timezone.utc를 포함한 datetime을 사용한다. 이전 테스트에서 생성된 ID를 다른 저장소 인스턴스에서 그대로 사용하지 않는다.
