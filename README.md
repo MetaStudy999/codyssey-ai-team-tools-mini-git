@@ -211,7 +211,7 @@ QUIT
 - 13.4 실제 Git과 Mini Git의 범위 및 포트폴리오 활용
 
 ## 14. 실행 화면 및 시연
-위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [분기 및 단절 그래프의 로컬 실행 기록](docs/progress.md#단계-07-실제-시험)
+위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [CLI 시연 절차와 실제 로그](docs/presentation/demo.md)
 
 ## 15. 기능 시험 및 검증
 ```bash
@@ -225,7 +225,7 @@ Python 3.10.22와 3.12.3에서 단위·통합·실제 CLI 프로세스 시험과
 
 공식 체크리스트 20문항에 로컬 시험 또는 코드 설명 근거를 연결했다. 학습자 직접 설명·재현 여부는 `NOT_VERIFIED`다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 절차](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md)
+[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 절차](docs/evaluation/reproduction.md) · [학습자 체크리스트](docs/evaluation/checklist.md) · [모의 평가](docs/evaluation/rehearsal.md)
 
 ## 17. 트러블슈팅
 HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼동, 최단 경로 동률, 역색인 갱신 누락, 정렬 API 금지 위반을 우선 확인한다.
@@ -234,9 +234,9 @@ HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼�
 실제 Git의 파일 객체·네트워크·영속성을 구현하지 않는다. 기본 LOG와 옵션 정렬 규칙을 구분하고 부모 선후를 동시에 유지하는 강화 조건은 확장 질문으로 설명한다.
 
 ## 19. 발표 및 포트폴리오
-그래프 및 알고리즘 설계 역량: 실제 커밋 그래프 시연, 최단 경로 동률 검증, 역색인 및 정렬 복잡도와 한계의 근거를 확보한 후 소개한다.
+발표·질의응답 10분을 제안한다. 실제 커밋 그래프와 최단 경로, 역색인, 직접 정렬의 코드와 관측 결과를 사용한다.
 
-발표 슬라이드·대본 및 실제 리허설은 미작성. 심화 질문 초안은 평가 안내에 연결했다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[슬라이드 원고](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md). 학습자 직접 리허설·발표는 `NOT_VERIFIED`다.
 
 ## 20. 개발 이력 및 참고 자료
 기존 18장 및 제1장 상세 교안과 공식 원문 보존. 실제 구현·시험·학습자 직접 기여는 별도 검증.

@@ -12,9 +12,9 @@
 | 05 장별 따라하기 교안 | COMPLETE | 현행 13장 중 제1~13장 작성 완료 (13/13); 기존 자료 유지 |
 | 06 장별 실습 및 개발 | DONE | 실습 13/13과 저장소에서 실행 가능한 필수 CLI 구현 |
 | 07 실제 검증 및 근거 확보 | DONE | Python 3.10.22·3.12.3에서 T01~T11 PASS. 버전별 22/22, 터미널 통합 2/2, 직전 실습 회귀 17/17 |
-| 08 평가 대응 자료 최종 완성 | DONE | 평가 20/20의 로컬 근거 및 재현 절차에 최소 지원 버전 시험 연결. 학습자 직접 수행은 10단계에서 확인 |
-| 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
-| 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
+| 08 평가 대응 자료 최종 완성 | DONE | 평가 20/20의 실제 코드·시험, 재현 명령, 답변, 기술 설명 연결 |
+| 09 발표 및 포트폴리오 제작 | DONE | 슬라이드 10장, 발표 대본, 실제 로그를 담은 시연 절차, 포트폴리오 문서 작성 |
+| 10 독립 모의 평가 및 최종 인수 | NOT_VERIFIED | 20개 모의 평가 질문과 학습자 체크리스트 준비. 학습자 직접 수행 및 독립 인수 미실시 |
 
 ## 문서 표준화
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 이번 범위는 구현·배포·실습이 아니다. 다음 작업은 승인된 장 또는 요청 범위만 수행한다.
@@ -353,3 +353,32 @@ c000001
 | B5-2-E20 | 두 버전의 현재 카운터 재현성과 충돌 회피 시험 PASS. 난수 ID 시험 전략은 REFERENCE |
 
 공식 필수 코드 잔여 업무는 0건, 요구사항 로컬 검증은 11/11이다. 평가 ID 20/20의 근거는 [평가 근거](evaluation/evidence.md)에 연결했다. 학습자 직접 재현·설명, 독립 모의 평가, 공식 채점·제출은 `NOT_VERIFIED`다.
+
+## MISSION-FINAL-PREP-20261212-03
+
+2026-12-12 KST, 기존 Codex 세션과 `mission-dev/b5-2-20261212-01`에서 진행했다. 시작 시 로컬 HEAD와 GitHub 작업 브랜치는 모두 `dd8953425114c426360117c1facbb4e1aa2823e3`이었다. 기존 미추적 `.venv/`를 보존했다. 제품 구현 `c80fdaa68efd6ba8984bb1c3bef2dbae93d36d3e`와 직전 두 Python 버전의 실제 검증 기록을 사용했다. B5-2 목차 13장과 평가 추적 ID 20개, 공식 원문을 유지했다.
+
+### 단계 08 평가 자료 연결
+
+평가 ID 20/20에서 실제 코드·관측 결과, 재현 명령, 답변, 기술 설명을 연결했다. E18~E20은 현재 제품의 검증된 동작을 근거로 가정의 조건 변경을 설명한다. 현재 과제의 기술 상태는 `VERIFIED`이며, 학습자 직접 설명·공식 평가 상태는 `NOT_VERIFIED`다. [평가 추적표](evaluation/traceability.md) · [기술 설명](evaluation/explanations.md) · [근거](evaluation/evidence.md)
+
+### 단계 09 발표 및 포트폴리오
+
+- [슬라이드 원고](presentation/slides.md)는 목표, 기술 선택, 아키텍처, 핵심 기능, 실행 시연, 시험·평가 근거, 문제 해결, 한계, 실행 방법, 질의응답 순으로 구성했다.
+- [발표 대본](presentation/script.md)은 발표와 질의응답에 제안 시간 10분을 배정하고 슬라이드별 발화문, 화면 전환, 질의응답을 연결했다.
+- [CLI 시연 절차](presentation/demo.md)는 실제 검증의 입력 순서와 Python 3.10.22의 출력 발췌를 포함한다. 발표 중 문제가 생길 때는 같은 문서의 기존 실행 로그를 대체 화면으로 사용한다.
+- [포트폴리오 요약](presentation/portfolio.md)은 설계 선택, 실측 결과·조건, 제품 범위와 수행 근거를 담는다. 학습자 개인 기여는 확인된 직접 수행 기록을 바탕으로 기재한다.
+
+### 단계 10 모의 평가 준비
+
+[모의 평가 질문](evaluation/rehearsal.md)은 기존 공식 문항과 후속 질문을 유지한다. [학습자 체크리스트](evaluation/checklist.md)는 각 문항의 직접 재현 또는 근거 확인과 기술 설명을 별개로 기록한다. 독립 모의 평가, 학습자 직접 재현·설명, 공식 채점 및 제출은 `NOT_VERIFIED`다. 이 조건을 해소하려면 학습자가 체크리스트에 맞춰 직접 시연하고 설명한 결과를 기록해야 한다.
+
+### 시험 기록 및 변경 파일
+
+| 명령 또는 자료 | 결과 |
+|---|---|
+| 직전 `python3 -B -m unittest -v` 및 `"$B52_PYTHON310" -B -m unittest -v` | Python 3.12.3과 3.10.22 각각 PASS 22 / FAIL 0. [직전 실제 시험](#단계-07-후속-실제-시험) |
+| 직전 `script -q -e -E never -c 'exec "$B52_PYTHON" -B main.py' /dev/null`에 검증 입력 전달 | PASS 2 / FAIL 0. [실제 화면에 쓸 로그](presentation/demo.md#대체-화면용-실제-로그) |
+| 이번 변경의 `pandoc --from=gfm --to=html5`, 문항·앵커·시연 로그 대조 및 `git diff --check` | PASS. Markdown 11개 렌더링, 링크·앵커, 슬라이드 순서 10개, 13장 목차, 기존 문항 20개, 미체크 항목 40개, CLI 입력과 실제 출력 발췌를 확인했다. |
+
+이번 범위의 제품 시험 신규 실행은 0건이다. 변경 파일은 `README.md`, `docs/progress.md`, `docs/presentation/{slides,script,demo,portfolio}.md`, `docs/evaluation/{EVALUATION_GUIDE,traceability,explanations,rehearsal,checklist}.md`다. 기존 공개 개발 브랜치에 이번 자료를 푸시하는 승인을 받았다.

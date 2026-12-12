@@ -2,14 +2,14 @@
 
 평가 추적 ID로 검색하여 핵심 답변 → 기술 설명 → 근거 → 재현 → 심화 순으로 확인한다. 실제 근거 없는 항목은 미검증이라고 답한다.
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [로컬 결과](../progress.md#mission-dev-20261212-01). 학습자 직접 재현과 공식 채점은 NOT_VERIFIED다.
+[공식 평가](criteria.md) · [추적표](traceability.md) · [실제 로컬 결과](../progress.md#단계-07-후속-실제-시험). 학습자 직접 재현과 공식 채점은 `NOT_VERIFIED`다.
 
 ## 사전 점검
 
 Python 3.10 이상, 실행 진입점·현재 커밋 확인 후 새 메모리 세션과 가상 데이터 사용. sorted()/list.sort() 등 표준 정렬 API 및 그래프 전용 라이브러리 금지. 저장소 루트에서 `python3 main.py`로 실행한다.
 코드/증거 검색 10초, 재현 시작 30초는 자체 훈련 목표이다. 실제 hash를 사용하고 테스트 그래프를 미리 준비한다. 실패 시 입력·로그 보존, 새 세션으로 복구. 실제 확보한 대체 캡처만 사용한다.
 
-[체크리스트](checklist.md) · [모의 평가](rehearsal.md)
+[문항별 학습자 재현·설명 체크리스트](checklist.md) · [모의 평가 질문](rehearsal.md) · [CLI 시연 절차와 실제 로그](../presentation/demo.md)
 
 ## B5-2-E01
 
