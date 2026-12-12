@@ -10,9 +10,9 @@
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 13장과 평가 ID 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 13장 중 제1~13장 작성 완료 (13/13); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 13/13 작성 완료; CLI 프로세스 3/3 및 회귀 14/14 PASS; 실제 제출 및 인수 NOT_VERIFIED |
-| 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
-| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
+| 06 장별 실습 및 개발 | DONE | 실습 13/13과 저장소에서 실행 가능한 필수 CLI 구현 |
+| 07 실제 검증 및 근거 확보 | DONE | 로컬 T01~T11 PASS, 자동 시험 22/22, 실습 회귀 17/17 |
+| 08 평가 대응 자료 최종 완성 | DONE | 평가 20/20에 로컬 구현 근거와 재현 절차 연결. 학습자 직접 수행은 10단계에서 확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
 | 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
 
@@ -108,3 +108,125 @@
 - [교안](chapters/13-deliverables-and-technical-explanation.md) · [실습](labs/13-deliverables-and-technical-explanation.md): 작성 완료. 전체 13/13장 완료.
 - 신규 CLI 프로세스 3/3 및 기존 회귀 14/14 PASS. 공식 E11 연결, 이전 문항 복습 안내. 원문·추적표 보존.
 - 실제 제출·최소 Python 버전·사용자 숙달 NOT_VERIFIED. 다음: 실제 검증 및 근거 확보(07). 추가 장은 작성하지 않는다.
+
+## MISSION-DEV-20261212-01
+
+2026-12-12 KST, 기존 Codex 세션의 `codyssey-ai-team-tools-mini-git` 저장소 루트에서 순차 수행했다. 시작 시 로컬 `main`은 `87ca0df312134d7a0a5abf0e4bcb4e7b5a7e796d`였고 기존 미추적 `.venv/`가 있었다. `git ls-remote --symref origin HEAD 'refs/heads/*' 'refs/tags/*'`로 원격을 확인하고 `git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main`을 실행했다. 원격 `main`의 `b4ed2160fc4fca9ca78a97db85e772e68a629574`에서 `mission-dev/b5-2-20261212-01`을 만들었다. 원격은 `https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git.git`이다. 로컬 `main`과 `.venv/`를 보존했다.
+
+### 단계 06 실제 구현
+
+- [main.py](../main.py)에서 대화형 명령과 오류 처리를 실행한다. [repository.py](../repository.py)의 메모리 저장소는 커밋, 브랜치, HEAD 및 현재 작성자를 관리한다.
+- [graph.py](../graph.py)에서 부모 우선 로그, 무방향 너비 우선 탐색(BFS), 부모 방향 조상 탐색을 수행한다. [search_index.py](../search_index.py)는 커밋을 추가할 때 키워드와 작성자를 색인한다. [sorting.py](../sorting.py)는 날짜·작성자 기준의 안정 병합 정렬을 제공한다.
+- 제10~13장 실습의 알고리즘과 CLI 흐름을 재사용했다. `Invalid args`를 적용하고, 재초기화부터 다음 커밋까지 ID가 이어지도록 했다. 공백 포함 검색어는 색인된 후보 안에서 연속된 토큰으로 처리한다. PATH는 BFS 거리만 저장하고 사전순 최소 경로를 한 번 복원한다.
+- 선택 과제는 기존 제12장 실습에서 회귀 시험했다. 실행 프로그램의 범위는 메모리의 커밋 메타데이터다. 공식 미션·평가 원문, 교안·실습 13장, 백업 파일을 보존했다.
+- 검증 대상 구현 커밋은 `c80fdaa68efd6ba8984bb1c3bef2dbae93d36d3e`다. 이 진행 기록과 평가 자료는 같은 브랜치의 후속 커밋에 있다.
+
+### 단계 07 실제 시험
+
+환경은 Ubuntu 24.04.5 LTS, x86_64, Python 3.12.3이다. 아래 로컬 CLI에는 가상 사용자와 메모리 커밋을 입력했다. 자동 시험의 실제 CLI 프로세스 실행은 별도 subprocess 세 건이다.
+
+| 명령 또는 실행 | 실제 결과 | 상태 |
+|---|---|---|
+| `python3 -B -m unittest -v` | 22/22. 메모리 시험 18개, 실제 CLI 프로세스 3개, 소스 검사 1개. 5개 노드의 DAG 1,024개에서 시작·끝 25,600쌍을 모든 단순 경로와 대조 | PASS |
+| `python3 -B main.py`에 아래 표준 입력 전달 | 종료 코드 0. 양방향 경로, 단절, 조상, 검색, 정렬, 오류 출력을 확인 | PASS |
+| 격리 폴더에서 `python3 -B -m unittest -v test_acceptance test_bonus_git test_submission` | 제11~13장 코드 블록을 복원해 통합 8개, 선택 6개, CLI 3개 통과. 기존 실습 코드의 결과 | PASS |
+| `python -B -m unittest -v` | 기본 PATH에 `python` 실행 파일이 없어 종료 코드 127. 같은 시험을 `python3`로 실행해 통과 | FAIL (명령 별칭) |
+| `PYTHONDONTWRITEBYTECODE=1 PATH="$PWD/.venv/bin:$PATH" python main.py` | 기존 가상환경의 Python 3.12.3으로 `INIT Alice`, `COMMIT root`, `LOG`, `EXIT`를 실행. 종료 코드 0, `c000001` 커밋과 로그 출력 확인 | PASS |
+| Python 3.10 인터프리터로 실제 실행 | 로컬에 해당 버전이 없어 실행하지 못했다. Python 3.10 문법 파싱은 소스 검사에서 통과 | NOT_VERIFIED |
+| 학습자 환경에서 직접 재현·설명·공식 채점 | 사용자가 직접 수행한 결과는 이 세션에서 확인할 수 없다 | NOT_VERIFIED |
+
+CLI 실행 입력은 다음과 같다.
+
+```bash
+python3 -B main.py <<'EOF'
+init "Alice Kim"
+branch isolated
+commit "Initial commit"
+branch feature
+switch feature
+commit "Add login feature"
+switch main
+commit "Add payment feature"
+switch isolated
+commit island
+LOG
+PATH c000002 c000003
+PATH c000001 c000004
+ANCESTORS c000002
+SEARCH "login feature"
+SEARCH --author="Alice Kim"
+LOG --sort-by=date
+LOG --sort-by=author
+SWITCH absent
+COMMIT "
+QUIT
+EOF
+```
+
+실제 기본 LOG의 순서는 `c000001`, `c000004`, `c000002`, `c000003`이었다. 연결된 경로는 `Path: c000002->c000001->c000003`, 단절 경로는 `No path`, 조상은 `c000001`이었다. 검색은 `Found 1 commits:`와 `Found 4 commits:`를 출력했다. 날짜 및 작성자 로그는 모두 `c000001`~`c000004` 순서였고, 서로 다른 작성자 및 날짜를 주입한 자동 시험에서도 정렬 기준을 확인했다. 오류 출력은 `Unknown branch: absent`, `Invalid args`였다.
+
+#### 검색 및 10배 입력 실측
+
+동일 환경에서 선형 커밋을 100개와 1,000개 만들고 `needle`은 최초 커밋 하나에 넣었다. 색인 조회와 전체 메시지 순회가 같은 한 건을 반환하는지 확인했다. 메모리 결과 생성까지 `perf_counter`로 9회 측정한 중앙값(ms)이며 터미널 출력 시간은 제외한다.
+
+| 커밋 수 | 색인 조회 | 전체 순회 | 기본 LOG | 양 끝 PATH | 날짜 정렬 LOG |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 0.001 | 0.012 | 0.166 | 0.185 | 0.260 |
+| 1,000 | 0.001 | 0.123 | 1.732 | 1.723 | 2.834 |
+
+```bash
+python3 -B - <<'PY'
+from statistics import median
+from time import perf_counter
+from main import MiniGit
+
+for size in (100, 1000):
+    git = MiniGit()
+    git.execute('INIT Alice')
+    for i in range(size):
+        git.execute('COMMIT ' + ('needle' if i == 0 else 'ordinary'))
+    indexed = lambda: git.repo.search_keyword('needle')
+    scan = lambda: [node for node in git.repo.commits.values()
+                    if 'needle' in node.message.lower().split()]
+    assert indexed() == scan() and len(indexed()) == 1
+    operations = {'index': indexed, 'scan': scan, 'LOG': lambda: git.execute('LOG'),
+                  'PATH': lambda: git.execute(f'PATH c000001 c{size:06d}'),
+                  'sort-date': lambda: git.execute('LOG --sort-by=date')}
+    for label, run in operations.items():
+        samples = []
+        for _ in range(9):
+            start = perf_counter()
+            run()
+            samples.append((perf_counter() - start) * 1000)
+        print(f'{size} {label} {median(samples):.3f} ms')
+PY
+```
+
+### 단계 08 평가 ID별 근거
+
+아래는 현재 코드와 로컬 시험에 연결한 20문항이다. 시험 이름은 [test_mini_git.py](../test_mini_git.py)에 있다. E18~E20의 조건 변경은 현재 기능 시험을 바탕으로 한 기술 설명이다. [최종 답변](evaluation/answers.md) · [요구사항 추적표](evaluation/traceability.md) · [시험 재현](evaluation/reproduction.md)
+
+| 평가 ID | 실제 코드·시험 및 설명 근거 |
+|---|---|
+| B5-2-E01 | `Repository.reset`, `test_initial_state`, 실제 CLI의 `main`과 `Alice Kim` 출력 |
+| B5-2-E02 | `Repository.branch/switch/commit`, `test_branch_updates_only_its_tip`, 실제 분기 출력 |
+| B5-2-E03 | `parent_first`, `test_parent_first_checks_every_edge_in_shuffled_graph`, 실제 LOG 순서 |
+| B5-2-E04 | `shortest_path`, 동률·동일 노드·단절 시험 및 25,600쌍 대조, CLI의 `No path` |
+| B5-2-E05 | `ancestors`, `test_all_ancestors_without_duplicates_or_child_edges`, CLI 조상 출력 |
+| B5-2-E06 | `SearchIndex`, `merge_sort`, 구문·작성자 검색 및 독립 날짜/작성자 정렬 시험 |
+| B5-2-E07 | `Repository` 상태와 메모리 그래프, 초기화·브랜치 끝 시험 |
+| B5-2-E08 | `Repository.get/_next_hash`, `test_ids_are_reproducible_and_collision_is_skipped` |
+| B5-2-E09 | `Repository.add_commit`, `SearchIndex.add`, 중복 토큰·잘못된 부모 등록의 인덱스 보존 시험 |
+| B5-2-E10 | `graph.py` 공유 커밋 맵 및 `child_index`, `test_full_flow_through_entry_point` |
+| B5-2-E11 | `Commit`, `Repository`, `MiniGit`와 알고리즘 함수 문서 문자열, README 및 소스 검사 |
+| B5-2-E12 | `add_commit`의 기존 부모 검사·불변 노드, 잘못된 부모 및 `test_topological_log_detects_a_cycle` |
+| B5-2-E13 | `parent_first`의 진입 차수, 순서를 뒤집은 다중 부모 DAG의 모든 간선 검증 |
+| B5-2-E14 | `neighbors/shortest_path`의 양방향 간선과 BFS 거리, 형제 경로 및 사전순 동률 시험 |
+| B5-2-E15 | `merge_sort`의 평균·최악 `O(n log n)`과 왼쪽 동률 처리, 안정성 및 금지 API 검사 |
+| B5-2-E16 | `SearchIndex.keyword_ids/author_ids`, 후보 조회와 전체 순회의 결과 일치 및 위 실측 |
+| B5-2-E17 | 위 100/1,000개 실측과 `child_index`, 로그 정렬의 비용 분석. 메모리 사용량은 미측정 |
+| B5-2-E18 | 형제 PATH와 부모 방향 `ANCESTORS`의 차이를 `shortest_path` 및 `ancestors`로 설명 |
+| B5-2-E19 | `test_log_date_and_author_orders_are_independent_of_parent_order`의 작성자-부모 충돌 자료로 위상 정렬 대기열의 우선순위 설명 |
+| B5-2-E20 | 새 세션 재현, 충돌 후보 건너뛰기, 재초기화 ID 유지 시험을 바탕으로 난수 ID 사용 시의 시험 설계 설명 |
+
+남은 확인은 Python 3.10 실제 실행과 학습자 환경의 직접 재현·설명·채점이다. 실제 제출, 발표, 외부 배포는 `NOT_VERIFIED`다.
