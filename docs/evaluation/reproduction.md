@@ -1,205 +1,165 @@
-# B5-2 재현 사전 계획
+# B5-2 평가 재현
 
-Python 3.10 이상, 실행 진입점·현재 커밋 확인 후 새 메모리 세션과 가상 데이터 사용. sorted()/list.sort() 등 표준 정렬 API 및 그래프 전용 라이브러리 금지. 실제 실행 코드는 미확인. CLI 입력은 후속 구현에서 시험하며 예상 출력이지 실제 결과가 아니다.
+저장소 루트에서 Python 3.10 이상으로 실행한다. 현재 코드로 전체 재현은 `python3 -B -m unittest -v`를 사용한다. [실제 CLI 입력과 출력](../progress.md#단계-07-실제-시험)
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 사전 설계 DRAFTED, 실제 시험 NOT_VERIFIED.
+[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 로컬 코드·시험 VERIFIED. 학습자 직접 수행 NOT_VERIFIED.
 
 ## B5-2-E01
 
 **공식 질의:** `INIT <user_name>` 실행 후 `main` 브랜치/HEAD/현재 사용자 설정이 정상적으로 초기화되어 있는가?
 
-**절차:** 새 세션에서 INIT "Alice" 실행; main·Alice·초기 HEAD 상태를 확인하고 최초 COMMIT으로 부모 없는 노드를 검증
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_initial_state`
 
-**성공 기준:** 초기화 함수·브랜치/HEAD/사용자 초기 상태 및 CLI 출력를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플이다. 로컬 PASS.
 
 ## B5-2-E02
 
 **공식 질의:** `BRANCH <name>` 생성 후 `SWITCH <name>`로 전환되며, 이후 `COMMIT`이 해당 브랜치에 반영되는가?
 
-**절차:** INIT Alice → COMMIT "Initial commit" → BRANCH feature → SWITCH feature → COMMIT "Add login feature" → SWITCH main; 두 브랜치 끝과 부모 비교
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_branch_updates_only_its_tip`
 
-**성공 기준:** 브랜치 참조·HEAD 갱신 코드와 커밋 그래프를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 공통 부모와 main/feature의 독립적인 브랜치 끝이다. 로컬 PASS.
 
 ## B5-2-E03
 
 **공식 질의:** `LOG`가 “부모 커밋이 자식 커밋보다 먼저” 출력되도록 동작하는가?
 
-**절차:** 분기 커밋 그래프에서 LOG를 실행하여 모든 부모의 위치가 자식보다 앞인지 확인
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_parent_first_checks_every_edge_in_shuffled_graph`
 
-**성공 기준:** 출력 알고리즘 및 모든 부모 간선의 출력 위치 검증를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 순서를 뒤집은 다중 부모 그래프의 모든 간선 선후이다. 로컬 PASS.
 
 ## B5-2-E04
 
 **공식 질의:** `PATH <a> <b>`가 경로가 있으면 최단 경로를, 없으면 `No path`를 출력하는가?
 
-**절차:** 연결 그래프, 동일 노드, 분리된 그래프 및 A-B-D/A-C-D 같은 동률 그래프를 단위 시험에 구성; 실제 생성 hash를 입력하고 최단 길이·사전순 확인
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_path_matches_exhaustive_small_graphs test_mini_git.CommandTests.test_cli_no_path_between_independent_branch_roots`
 
-**성공 기준:** BFS·경로 복원·동률 비교 코드와 연결/단절/동률 시험를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 25,600쌍의 최소 경로와 사전순, CLI의 No path 및 동일 노드이다. 로컬 PASS.
 
 ## B5-2-E05
 
 **공식 질의:** `ANCESTORS <hash>`가 모든 조상을 빠짐없이 출력하는가?
 
-**절차:** 최초 커밋·연속 커밋·분기 및 다중 부모 시험 그래프에서 ANCESTORS 결과와 예상 집합 비교
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_all_ancestors_without_duplicates_or_child_edges`
 
-**성공 기준:** 부모 탐색·visited 처리 및 예상 조상 집합를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 다중 부모의 모든 조상과 공통 조상 중복 제거이다. 로컬 PASS.
 
 ## B5-2-E06
 
 **공식 질의:** `SEARCH <keyword>` / `SEARCH --author=<name>` / `LOG --sort-by=date|author`가 요구사항대로 동작하는가?
 
-**절차:** 가상 커밋을 입력해 SEARCH "login", SEARCH --author=Alice, LOG --sort-by=date 및 author 결과를 기대 목록과 비교; 작성자가 여럿인 단위 자료 사용
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_index_normalizes_tokens_and_preserves_exact_author test_mini_git.RepositoryTests.test_quoted_phrase_checks_order_and_word_boundaries test_mini_git.GraphAndSortingTests.test_log_date_and_author_orders_are_independent_of_parent_order`
 
-**성공 기준:** 인덱스·정렬 코드와 검색/날짜/작성자 출력를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 키워드·작성자·연속 토큰과 실제 날짜/작성자 순서이다. 로컬 PASS.
 
 ## B5-2-E07
 
 **공식 질의:** 커밋 저장소/브랜치/HEAD/사용자 정보를 어떤 구조로 분리했고, 각 책임을 설명할 수 있는가?
 
-**절차:** 분기·전환·커밋 전후 구조를 실제 코드로 추적하여 서로 다른 책임 확인
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_initial_state test_mini_git.RepositoryTests.test_branch_updates_only_its_tip`
 
-**성공 기준:** 실제 클래스·자료구조 및 참조 흐름 그림를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 커밋 맵, 브랜치 맵, HEAD, 작성자에서 읽은 초기화·분기 상태이다. 로컬 PASS.
 
 ## B5-2-E08
 
 **공식 질의:** 커밋 hash로 빠르게 조회하기 위해 어떤 키-값 구조를 사용했고, 중복/충돌을 어떻게 방지했는지 설명할 수 있는가?
 
-**절차:** 여러 커밋의 hash 유일성과 임의 hash 조회를 검증; 난수 방식이면 충돌 주입 시험 고려
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_ids_are_reproducible_and_collision_is_skipped test_mini_git.RepositoryTests.test_reinitialization_clears_history_without_reusing_ids`
 
-**성공 기준:** 키-값 구조·hash 생성 및 중복 검사·시험 결과를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 충돌 후보 건너뛰기, 조회 및 초기화 후 ID 유지이다. 로컬 PASS.
 
 ## B5-2-E09
 
 **공식 질의:** 커밋이 추가될 때 역색인(author/keyword)을 어떤 시점에, 어떤 방식으로 갱신하도록 설계했는지 설명할 수 있는가?
 
-**절차:** COMMIT "Login login" 후 SEARCH login의 중복 여부와 작성자 결과 확인
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_index_normalizes_tokens_and_preserves_exact_author test_mini_git.RepositoryTests.test_invalid_parent_references_preserve_graph_and_indexes`
 
-**성공 기준:** COMMIT·인덱스 갱신 함수·키워드/작성자 목록를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 중복 토큰 안의 고유한 후보 및 잘못된 부모 등록 뒤 인덱스 보존이다. 로컬 PASS.
 
 ## B5-2-E10
 
 **공식 질의:** `LOG`, `PATH`, `ANCESTORS`에서 사용하는 그래프 탐색 로직을 어떻게 재사용 가능하게 구성했는지 설명할 수 있는가?
 
-**절차:** 같은 분기 그래프에 LOG/PATH/ANCESTORS를 실행하고 공통 로직과 개별 정책을 코드로 대조
+`python3 -B -m unittest -v test_mini_git.ProcessTests.test_full_flow_through_entry_point`
 
-**성공 기준:** 공유 함수·세 알고리즘의 호출 관계 및 방향 검증를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 같은 커밋 맵을 사용하는 로그·경로·조상 명령 실제 출력이다. 로컬 PASS.
 
 ## B5-2-E11
 
 **공식 질의:** 주요 함수/클래스에 docstring/주석을 어떤 기준으로 작성했는지 설명할 수 있는가?
 
-**절차:** 탐색·정렬·인덱싱 함수의 문서와 구현/테스트 일치 여부 검토
+`python3 -B -m unittest -v test_mini_git.SourceTests test_mini_git.ProcessTests`
 
-**성공 기준:** 실제 주요 함수/클래스 문서와 README를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 문서 문자열과 실행 안내 수동 검토, 소스 제약과 실제 실행 진입점이다. 로컬 PASS.
 
 ## B5-2-E12
 
 **공식 질의:** 커밋 그래프가 왜 DAG여야 하는지, 사이클이 생기면 어떤 문제가 발생하는지 설명할 수 있는가?
 
-**절차:** 부모 참조가 기존 노드인지 확인하고 단위 시험에서 순환 후보를 거부하는지 검토
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_invalid_parent_references_preserve_graph_and_indexes test_mini_git.GraphAndSortingTests.test_topological_log_detects_a_cycle`
 
-**성공 기준:** 노드/간선 구성·순환 방지 검증·그래프 그림를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 기존 부모 조건과 별도 주입한 순환 그래프 오류이다. 로컬 PASS.
 
 ## B5-2-E13
 
 **공식 질의:** `LOG`에서 “부모가 먼저” 조건을 만족시키기 위해 어떤 접근(예: 위상 정렬 성격의 출력)을 적용했는지 설명할 수 있는가?
 
-**절차:** 그래프에서 각 부모의 출력 인덱스가 자식보다 작은지 검증; 선택 구현과 원문 조건 대조
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_parent_first_checks_every_edge_in_shuffled_graph`
 
-**성공 기준:** 정렬/탐색 코드·분기/다중 부모 출력 순서를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 진입 차수 방식이 모든 부모의 출력 선후를 보장이다. 로컬 PASS.
 
 ## B5-2-E14
 
 **공식 질의:** `PATH`에서 최단 경로를 찾기 위해 어떤 알고리즘(예: BFS)을 선택했고, 간선을 무방향으로 정의한 이유를 설명할 수 있는가?
 
-**절차:** A와 B가 형제 커밋인 그래프에서 공통 부모를 거치는 경로를 확인; 동률 시험도 수행
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_path_chooses_shortest_and_breaks_ties_in_both_directions test_mini_git.ProcessTests.test_full_flow_through_entry_point`
 
-**성공 기준:** 이웃 구성·큐·거리/경로 코드·동률 규칙를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 부모·자식 방향의 최단 경로 및 형제 브랜치 사이의 실제 PATH이다. 로컬 PASS.
 
 ## B5-2-E15
 
 **공식 질의:** 정렬 알고리즘의 평균/최악 시간복잡도와 안정 정렬 여부를 설명할 수 있는가?
 
-**절차:** 정렬된/역순/중복 키 입력으로 결과와 동률 순서를 확인; sorted/list.sort 미사용 검사
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_stable_sort_keeps_ties_and_leaves_input_unchanged test_mini_git.SourceTests`
 
-**성공 기준:** 실제 정렬 함수·복잡도 분석·동률 시험·금지 API 검사를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 동률에서 입력 상대 순서 유지와 금지 API 검사이다. 로컬 PASS.
 
 ## B5-2-E16
 
 **공식 질의:** 역색인이 순회 검색보다 빠른 이유를, 자료구조/시간복잡도 관점에서 설명할 수 있는가?
 
-**절차:** 구현 후 동일 데이터에 순회 검색과 역색인 검색 결과를 비교하고 처리 시간을 실제 측정
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_index_normalizes_tokens_and_preserves_exact_author` · [검색 및 10배 입력 실측](../progress.md#검색-및-10배-입력-실측)
 
-**성공 기준:** 인덱스 구조·검색 후보 수·입력 크기별 비교를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 역색인 단위 검증 및 100/1,000개 데이터에서 순회 조회와 동일 후보 확인이다. 로컬 PASS.
 
 ## B5-2-E17
 
 **공식 질의:** 커밋 수가 10배 늘어났을 때 병목이 될 지점을 예측하고, 개선 방향(자료구조/알고리즘)을 설명할 수 있는가?
 
-**절차:** 기준 데이터와 10배 데이터를 동일 환경에서 시험하고 결과·제약 기록; 미측정 수치 금지
+[검색 및 10배 입력 실측](../progress.md#검색-및-10배-입력-실측)
 
-**성공 기준:** 입력 규모·처리 시간·메모리·코드 분석를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 100개와 1,000개의 기본 LOG·PATH·날짜 정렬 실행 시간. 그래프 및 정렬의 비용 분석이다. 로컬 PASS.
 
 ## B5-2-E18
 
 **공식 질의:** `PATH`의 간선 정의를 “부모 방향만 허용”으로 바꾸면 결과가 어떻게 달라지고, 구현은 무엇을 바꿔야 하는지 설명할 수 있는가?
 
-**절차:** 형제 커밋의 공통 부모 그래프에서 무방향/부모 방향 경로 비교 설명; 원문 PATH 변경 금지
+`python3 -B -m unittest -v test_mini_git.ProcessTests.test_full_flow_through_entry_point test_mini_git.GraphAndSortingTests.test_all_ancestors_without_duplicates_or_child_edges`
 
-**성공 기준:** 기존 무방향과 가정된 방향 탐색 비교 그림를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 형제 커밋 PATH와 부모만 따라가는 ANCESTORS 출력으로 방향 변경 설명이다. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
 ## B5-2-E19
 
 **공식 질의:** `LOG --sort-by=author` 요구사항이 “부모-자식 선후도 유지”로 강화된다면, 어떤 전략으로 해결할지 설명할 수 있는가?
 
-**절차:** 작성자 순서와 부모 선후가 충돌하는 그래프를 예시로 설명; 강화 요구는 실제 필수 구현이 아님
+`python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_log_date_and_author_orders_are_independent_of_parent_order`
 
-**성공 기준:** 위상 제약과 작성자 우선 후보 선택 설계를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정렬 설명이다. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
 ## B5-2-E20
 
 **공식 질의:** 해시 생성 방식을 카운터 기반 ↔ 난수 기반으로 바꿀 때 테스트/재현성/디버깅에 미치는 영향을 설명할 수 있는가?
 
-**절차:** 가상 카운터·난수 생성 후보의 충돌/재현성 비교; 현재 구현 선택은 후속 확정
+`python3 -B -m unittest -v test_mini_git.RepositoryTests.test_ids_are_reproducible_and_collision_is_skipped test_mini_git.RepositoryTests.test_reinitialization_clears_history_without_reusing_ids`
 
-**성공 기준:** 실제 hash 생성 방식·유일성 시험과 대안 비교를 실제 확보하여 원문과 대조한다.
-
-**복구:** 테스트 세션 종료 또는 초기화, 결과 미확인.
+기대·관측 결과는 기존 카운터 재현성과 충돌 검사를 근거로 난수 생성 시 시험 전략 설명이다. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.

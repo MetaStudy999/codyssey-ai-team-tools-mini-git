@@ -2,7 +2,7 @@
 
 파일이 언제 어떻게 바뀌었는지 기록하는 작은 프로그램 만들기 — 커밋 그래프, 탐색, 역색인과 정렬 알고리즘으로 버전 관리 원리를 학습한다.
 
-> 현재 상태: 문서 표준화 완료 / 실제 구현·실행·평가 답변은 아래 진행 현황 참조. 목표 설계와 실측 성과를 구분한다.
+> 필수 Mini Git CLI 구현 완료. Ubuntu의 Python 3.10.22와 3.12.3에서 저장소 코드와 CLI를 검증했다. [실행 및 평가 근거](docs/progress.md#mission-next-20261212-02)
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,26 +28,27 @@
 방향성 비순환 그래프(DAG), 부모 우선 로그, 너비 우선 탐색(BFS), 조상 탐색, 역색인 및 직접 정렬의 평균/최악 복잡도와 안정성을 설명한다.
 
 ## 05. 구현 현황
-공식 미션·평가 원문 및 신규 13장 목차 적용. [제1장 기존 교안](docs/chapters/01-mission-intro.md) 존재. 새 기준 구현·실행·시험은 미검증.
+필수 명령과 오류 처리를 실행할 수 있다. 13장 교안 및 실습과 공식 평가 20문항을 유지한다. [제1장 기존 교안](docs/chapters/01-mission-intro.md)
 
 [10단계 진행 현황](docs/progress.md)
 
 ## 06. 핵심 기능
-필수: INIT/BRANCH/SWITCH/COMMIT, LOG/LOG --sort-by, PATH/ANCESTORS, SEARCH 키워드/작성자, REPL 및 오류 표준. 선택: Diff, Merge, 정렬 알고리즘 2종 이상 성능 비교.
+`INIT`, `BRANCH`, `SWITCH`, `COMMIT`, 기본 `LOG`, `PATH`, `ANCESTORS`, 키워드·작성자 `SEARCH`, 날짜·작성자 옵션 `LOG`, `exit`/`quit`을 지원한다. Diff, Merge 및 정렬 알고리즘 비교는 [제12장 선택 실습](docs/labs/12-optional-diff-merge-and-sorting.md)에서 다룬다.
 
 ## 07. 기술 스택
 Python 3.10 이상, list/dict/set 등 기본 자료형 사용 가능. 그래프 전용 라이브러리 및 sorted()/list.sort() 등 표준 정렬 API 금지.
 
 ## 08. 시스템 아키텍처
-**목표 설계(실제 구현 아님):**
-
-CLI/REPL → 명령 파서 → 저장소(커밋·브랜치·HEAD·사용자) → 커밋 DAG/역색인 → 위상 정렬·무방향 최단 경로·조상 탐색·직접 정렬.
+CLI/REPL → `MiniGit.execute` → 저장소(커밋·브랜치·HEAD·사용자·역색인) → 명령별 그래프 탐색·검색·정렬.
 
 ## 09. 내부 동작 원리
 INIT으로 main/사용자 설정 → 브랜치와 HEAD 관리 → COMMIT 생성 및 역색인 갱신 → LOG 부모 우선 출력 → PATH는 부모 간선을 무방향으로 탐색하고 동률은 경로 문자열 사전순 선택.
 
 ## 10. 프로젝트 구조
-[기존 제1장 교안](docs/chapters/01-mission-intro.md), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [원본 보관](backup/). 실제 엔트리 포인트·소스·테스트는 후속 단계에서 마련한다.
+- 명령 파서 및 실행 진입점 [main.py](main.py)
+- 커밋·브랜치·HEAD 상태 [repository.py](repository.py)
+- 그래프 탐색 [graph.py](graph.py), 역색인 [search_index.py](search_index.py), 안정 병합 정렬 [sorting.py](sorting.py)
+- 자동 시험 [test_mini_git.py](test_mini_git.py), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [원본 보관](backup/)
 
 ## 11. 개발환경
 Python 3.10 이상. 기본 자료형·문자열·파일 입출력·시간 처리 허용. 메모리상 동작으로 충분하며 네트워크 및 파일 추적은 범위 밖.
@@ -60,11 +61,38 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git.git
 cd codyssey-ai-team-tools-mini-git
 ```
 
-Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. 공식 실행 예시는 python main.py이나 현재 main.py 존재 및 실행은 확인되지 않았다.
+저장소 루트에서 실행한다. `python` 명령이 Python 3을 가리키는 환경에서는 `python main.py`도 사용할 수 있다.
+
+```bash
+python3 --version
+python3 main.py
+```
+
+`mini-git>` 프롬프트에서 다음 명령을 한 줄씩 입력한다.
+
+```text
+INIT "Alice Kim"
+COMMIT "Initial commit"
+BRANCH feature
+SWITCH feature
+COMMIT "Add login feature"
+SWITCH main
+COMMIT "Add payment feature"
+LOG
+PATH c000002 c000003
+ANCESTORS c000002
+SEARCH "login feature"
+SEARCH --author="Alice Kim"
+LOG --sort-by=date
+LOG --sort-by=author
+QUIT
+```
+
+명령 이름의 대소문자는 자유다. 공백이 들어간 인자는 따옴표로 묶는다. 기본 `LOG`는 모든 브랜치의 커밋을 부모 우선으로 보여준다. 옵션 `LOG`는 날짜 또는 작성자 오름차순으로 출력한다. 키워드 검색은 대소문자를 무시하며, 여러 단어를 입력하면 연속된 토큰을 찾는다. 작성자 검색은 이름이 정확히 일치하는 커밋을 반환한다. `INIT`을 다시 실행하면 현재 이력과 인덱스가 비워지고 같은 프로세스의 ID 카운터는 이어진다.
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목을 근거로 새롭게 구성한 13장 학습 목차이다. 과거 자료는 [원본 백업](backup/)과 [이전 제1장 교안](docs/chapters/01-mission-intro.md)에서 참고하며 신규 교안·실습은 아직 작성하지 않았다. 공식 평가 질문 원문은 별도 평가 문서에 유지한다.
+공식 미션과 평가항목에 연결한 13장 학습 목차다. [원본 백업](backup/)과 [이전 제1장 교안](docs/chapters/01-mission-intro.md)도 열람할 수 있다.
 
 ### 제1장. 미션 이해와 버전 관리 원리
 
@@ -183,19 +211,21 @@ Python 버전과 기존 교안 확인 후 제13절 순서대로 구현한다. �
 - 13.4 실제 Git과 Mini Git의 범위 및 포트폴리오 활용
 
 ## 14. 실행 화면 및 시연
-예정: INIT → 최초 COMMIT → BRANCH/SWITCH → 분기 COMMIT → LOG/PATH/ANCESTORS → SEARCH 및 직접 정렬. 실제 시연·캡처 미확보.
+위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [CLI 시연 절차와 실제 로그](docs/presentation/demo.md)
 
 ## 15. 기능 시험 및 검증
-초기화 및 브랜치 전환, 고유 해시·DAG, 부모 우선 LOG, 무방향 최단 경로 및 동률 사전순·No path, 조상 중복/누락, 역색인, 정렬 기준·동률·오류 입력을 시험할 계획이다.
+```bash
+python3 -B -m unittest -v
+```
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md). 시험 계획과 실제 결과를 구분한다. 현재 실행 증거는 미확인 상태이며 수치·PASS를 임의로 기입하지 않는다.
+Python 3.10.22와 3.12.3에서 단위·통합·실제 CLI 프로세스 시험과 금지 API 정적 검사를 통과했다. 사용자 직접 재현은 `NOT_VERIFIED`다. [요구사항·시험 추적표](docs/evaluation/traceability.md)
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
 
-공식 체크리스트 20문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
+공식 체크리스트 20문항에 로컬 시험 또는 코드 설명 근거를 연결했다. 학습자 직접 설명·재현 여부는 `NOT_VERIFIED`다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 절차](docs/evaluation/reproduction.md) · [학습자 체크리스트](docs/evaluation/checklist.md) · [모의 평가](docs/evaluation/rehearsal.md)
 
 ## 17. 트러블슈팅
 HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼동, 최단 경로 동률, 역색인 갱신 누락, 정렬 API 금지 위반을 우선 확인한다.
@@ -204,9 +234,9 @@ HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼�
 실제 Git의 파일 객체·네트워크·영속성을 구현하지 않는다. 기본 LOG와 옵션 정렬 규칙을 구분하고 부모 선후를 동시에 유지하는 강화 조건은 확장 질문으로 설명한다.
 
 ## 19. 발표 및 포트폴리오
-그래프 및 알고리즘 설계 역량: 실제 커밋 그래프 시연, 최단 경로 동률 검증, 역색인 및 정렬 복잡도와 한계의 근거를 확보한 후 소개한다.
+발표·질의응답 10분을 제안한다. 실제 커밋 그래프와 최단 경로, 역색인, 직접 정렬의 코드와 관측 결과를 사용한다.
 
-발표 슬라이드·대본 및 실제 리허설은 미작성. 심화 질문 초안은 평가 안내에 연결했다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[슬라이드 원고](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md). 학습자 직접 리허설·발표는 `NOT_VERIFIED`다.
 
 ## 20. 개발 이력 및 참고 자료
 기존 18장 및 제1장 상세 교안과 공식 원문 보존. 실제 구현·시험·학습자 직접 기여는 별도 검증.
