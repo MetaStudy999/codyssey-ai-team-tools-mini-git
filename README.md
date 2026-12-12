@@ -2,7 +2,7 @@
 
 파일이 언제 어떻게 바뀌었는지 기록하는 작은 프로그램 만들기 — 커밋 그래프, 탐색, 역색인과 정렬 알고리즘으로 버전 관리 원리를 학습한다.
 
-> 필수 Mini Git CLI 구현 완료. Ubuntu의 Python 3.12.3에서 저장소 코드와 CLI를 검증했다. [실행 및 평가 근거](docs/progress.md#mission-dev-20261212-01)
+> 필수 Mini Git CLI 구현 완료. Ubuntu의 Python 3.10.22와 3.12.3에서 저장소 코드와 CLI를 검증했다. [실행 및 평가 근거](docs/progress.md#mission-next-20261212-02)
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -218,7 +218,7 @@ QUIT
 python3 -B -m unittest -v
 ```
 
-Python 3.12.3에서 단위·통합·실제 CLI 프로세스 시험과 금지 API 정적 검사를 통과했다. Python 3.10 실행 및 사용자 직접 재현은 `NOT_VERIFIED`다. [요구사항·시험 추적표](docs/evaluation/traceability.md)
+Python 3.10.22와 3.12.3에서 단위·통합·실제 CLI 프로세스 시험과 금지 API 정적 검사를 통과했다. 사용자 직접 재현은 `NOT_VERIFIED`다. [요구사항·시험 추적표](docs/evaluation/traceability.md)
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)

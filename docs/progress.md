@@ -11,8 +11,8 @@
 | 04 학습 목차 검토 및 연결 | DONE | 현행 13장과 평가 ID 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 13장 중 제1~13장 작성 완료 (13/13); 기존 자료 유지 |
 | 06 장별 실습 및 개발 | DONE | 실습 13/13과 저장소에서 실행 가능한 필수 CLI 구현 |
-| 07 실제 검증 및 근거 확보 | DONE | 로컬 T01~T11 PASS, 자동 시험 22/22, 실습 회귀 17/17 |
-| 08 평가 대응 자료 최종 완성 | DONE | 평가 20/20에 로컬 구현 근거와 재현 절차 연결. 학습자 직접 수행은 10단계에서 확인 |
+| 07 실제 검증 및 근거 확보 | DONE | Python 3.10.22·3.12.3에서 T01~T11 PASS. 버전별 22/22, 터미널 통합 2/2, 직전 실습 회귀 17/17 |
+| 08 평가 대응 자료 최종 완성 | DONE | 평가 20/20의 로컬 근거 및 재현 절차에 최소 지원 버전 시험 연결. 학습자 직접 수행은 10단계에서 확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
 | 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
 
@@ -229,4 +229,127 @@ PY
 | B5-2-E19 | `test_log_date_and_author_orders_are_independent_of_parent_order`의 작성자-부모 충돌 자료로 위상 정렬 대기열의 우선순위 설명 |
 | B5-2-E20 | 새 세션 재현, 충돌 후보 건너뛰기, 재초기화 ID 유지 시험을 바탕으로 난수 ID 사용 시의 시험 설계 설명 |
 
-남은 확인은 Python 3.10 실제 실행과 학습자 환경의 직접 재현·설명·채점이다. 실제 제출, 발표, 외부 배포는 `NOT_VERIFIED`다.
+이 시점에 Python 3.10 실제 실행과 학습자 환경의 직접 재현·설명·채점이 남았다. 실제 제출, 발표, 외부 배포는 `NOT_VERIFIED`였다. [후속 검증](#mission-next-20261212-02)
+
+## MISSION-NEXT-20261212-02
+
+2026-12-12 KST, 기존 Codex 세션의 `mission-dev/b5-2-20261212-01`에서 순차 수행했다. 시작 시 로컬 HEAD와 GitHub 작업 브랜치의 SHA는 모두 `99b19caa0424221194595e648edc0c102d1df0b1`이었다. 기존 미추적 `.venv/`가 있었고 추적 파일의 작업 중 변경은 없었다. 공식 미션·평가 원문과 13장·20개 ID, 직전 구현 커밋 `c80fdaa68efd6ba8984bb1c3bef2dbae93d36d3e`을 대조했다. 필수 구현 누락은 발견되지 않아 이번 변경은 검증 문서에 한정했다.
+
+### 단계 07 후속 실제 시험
+
+Ubuntu 24.04.5 LTS x86_64에서 시스템 Python 3.12.3과 `/tmp`에서 빌드한 CPython 3.10.22를 사용했다. 공식 소스의 SHA-256을 대조한 뒤 임시 폴더에서 `configure`와 `make`를 실행했다. 기본 샌드박스에서는 DNS 조회가 실패해 승인을 받은 다운로드를 사용했다. [CPython 3.10.22 공식 소스와 SHA-256](https://www.python.org/downloads/release/python-31022/)
+
+아래 블록은 저장소 루트에서 임시 인터프리터를 준비하고 두 버전의 시험을 실행하는 명령이다.
+
+```bash
+b52_build=$(mktemp -d /tmp/b5-2-python310.XXXXXX)
+(
+    cd "$b52_build" &&
+    curl --fail --show-error --silent --location --max-time 45 \
+        --output Python-3.10.22.tar.xz \
+        https://www.python.org/ftp/python/3.10.22/Python-3.10.22.tar.xz &&
+    printf '%s  %s\n' c61fe9b1a1a7ec2a0b0388e664187c378a5325a89e3606d220abf5bdfccb2543 Python-3.10.22.tar.xz |
+        sha256sum --check &&
+    tar -xJf Python-3.10.22.tar.xz &&
+    cd Python-3.10.22 &&
+    ./configure --without-ensurepip > ../configure.log 2>&1 &&
+    make -j4 > ../build.log 2>&1
+) &&
+B52_PYTHON310="$b52_build/Python-3.10.22/python" &&
+"$B52_PYTHON310" --version &&
+"$B52_PYTHON310" -B -m unittest -v &&
+python3 --version &&
+python3 -B -m unittest -v
+```
+
+| 실제 실행 | PASS | FAIL | 관측 근거 |
+|---|---:|---:|---|
+| `python3 -B -m unittest -v` (3.12.3) | 22 | 0 | `Ran 22 tests in 0.306s`, `OK` |
+| `"$B52_PYTHON310" -B -m unittest -v` (3.10.22) | 22 | 0 | `Ran 22 tests in 0.373s`, `OK` |
+| 아래 가상 터미널 통합 흐름 (3.10.22 및 3.12.3) | 2 | 0 | 두 버전 모두 종료 코드 0. 같은 입력으로 정상 출력, 오류, 복구 확인 |
+
+두 자동 시험 실행은 각각 메모리 시험 18개, 실제 CLI 프로세스 3개, 소스 검사 1개를 포함한다. 각 버전에서 DAG 1,024개의 경로 25,600쌍을 대조했다. `SourceTests`와 실행 모듈 5개를 확인한 결과 그래프 전용 라이브러리 및 금지 표준 정렬 API 사용이 없었다. 터미널 통합은 가상 사용자 및 가상 커밋을 사용한 실제 프로세스 시험이다. [시험 코드](../test_mini_git.py) · [요구사항별 시험](evaluation/traceability.md)
+
+다음 명령은 `B52_PYTHON`에 초기에 `"$B52_PYTHON310"`을, 두 번째에는 `python3`를 지정해 실행한다. `script -e`는 실제 하위 프로세스의 종료 코드를 전달한다.
+
+```bash
+export B52_PYTHON="$B52_PYTHON310"
+script -q -e -E never -c 'exec "$B52_PYTHON" -B main.py' /dev/null <<'EOF'
+iNiT "김 민지"
+BRANCH island
+COMMIT "공통 루트"
+BRANCH feature
+SWITCH feature
+COMMIT "로그인 수정"
+SWITCH main
+COMMIT "결제 수정"
+SWITCH island
+COMMIT "분리 루트"
+LOG
+PATH c000002 c000003
+PATH c000001 c000004
+ANCESTORS c000002
+SEARCH "로그인 수정"
+SEARCH --author="김 민지"
+LOG --sort-by=date
+LOG --sort-by=author
+SWITCH missing
+PATH c000001 missing
+COMMIT "
+SWITCH main
+COMMIT "오류 후 복구"
+ANCESTORS c000005
+QUIT
+COMMIT must-never-run
+EOF
+```
+
+두 버전 모두 첫 기본 LOG에서 `c000001`, `c000004`, `c000002`, `c000003` 순으로 출력했다. 날짜·작성자 옵션 출력은 `c000001`~`c000004` 순이었으며, 서로 다른 날짜·작성자 기준은 별도의 자동 시험에서 순서까지 검증했다. `QUIT` 뒤의 커밋은 출력에 나타나지 않았다. 다음은 Python 3.10.22의 실제 출력 일부다.
+
+```text
+Current user: 김 민지
+mini-git> [feature c000002] 로그인 수정
+mini-git> Path: c000002->c000001->c000003
+mini-git> No path
+mini-git> c000001
+mini-git> Found 1 commits:
+c000002: 로그인 수정
+mini-git> Found 4 commits:
+```
+
+```text
+mini-git> Unknown branch: missing
+mini-git> Unknown commit: missing
+mini-git> Invalid args
+mini-git> Switched to branch: main
+mini-git> [main c000005] 오류 후 복구
+mini-git> c000003
+c000001
+```
+
+### 단계 08 후속 평가 근거
+
+| 평가 ID | 후속 검증 결과 |
+|---|---|
+| B5-2-E01 | 두 버전에서 `INIT`의 HEAD·main·작성자 상태 및 한글 사용자명 출력 PASS |
+| B5-2-E02 | 두 버전에서 브랜치 전환과 독립된 브랜치 끝, CLI 분기 출력 PASS |
+| B5-2-E03 | 두 버전에서 모든 부모의 선후 검사 및 터미널의 기본 LOG PASS |
+| B5-2-E04 | 두 버전에서 동률·단절·동일 노드 및 경로 25,600쌍 대조 PASS |
+| B5-2-E05 | 두 버전에서 다중 부모·조상 중복 제거 및 터미널의 조상 출력 PASS |
+| B5-2-E06 | 두 버전에서 한글 검색구·작성자, 날짜·작성자별 정렬 시험 PASS |
+| B5-2-E07 | 두 버전에서 커밋·브랜치·HEAD·작성자 상태의 초기화 및 독립성 시험 PASS |
+| B5-2-E08 | 두 버전에서 ID 사전 조회·충돌 회피 및 재초기화 후 유일성 시험 PASS |
+| B5-2-E09 | 두 버전에서 커밋 추가 시 색인, 중복 토큰과 오류 후 색인 상태 시험 PASS |
+| B5-2-E10 | 두 버전에서 동일한 저장소의 LOG·PATH·ANCESTORS 처리 PASS |
+| B5-2-E11 | 실행 모듈 문서 문자열 수동 검토 및 두 버전의 실행 진입점·소스 제약 검사 PASS |
+| B5-2-E12 | 두 버전에서 기존 부모 검사와 위상 정렬의 순환 검출 PASS |
+| B5-2-E13 | 두 버전에서 입력 순서를 뒤집은 다중 부모 그래프의 위상 순서 PASS |
+| B5-2-E14 | 두 버전에서 양방향 최단 거리와 사전순 동률 처리 PASS |
+| B5-2-E15 | 두 버전에서 정렬 안정성·빈 입력·금지 API 검사 PASS. 평균·최악 복잡도는 코드 근거 |
+| B5-2-E16 | 두 버전에서 후보 조회 PASS. [기존 색인·순회 비교 실측](#검색-및-10배-입력-실측)을 유지 |
+| B5-2-E17 | 동일 구현을 대상으로 한 [기존 100/1,000개 실측](#검색-및-10배-입력-실측)이 병목 설명 근거. 이번에는 시간과 메모리 사용량 미측정 |
+| B5-2-E18 | 두 버전의 현재 PATH·ANCESTORS 시험 PASS. 부모 방향 전용 PATH의 차이는 REFERENCE |
+| B5-2-E19 | 두 버전의 현재 LOG 및 작성자 옵션 순서 시험 PASS. 위상 제약이 추가된 작성자 정렬 전략은 REFERENCE |
+| B5-2-E20 | 두 버전의 현재 카운터 재현성과 충돌 회피 시험 PASS. 난수 ID 시험 전략은 REFERENCE |
+
+공식 필수 코드 잔여 업무는 0건, 요구사항 로컬 검증은 11/11이다. 평가 ID 20/20의 근거는 [평가 근거](evaluation/evidence.md)에 연결했다. 학습자 직접 재현·설명, 독립 모의 평가, 공식 채점·제출은 `NOT_VERIFIED`다.
