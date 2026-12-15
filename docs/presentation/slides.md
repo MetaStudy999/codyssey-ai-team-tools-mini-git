@@ -25,7 +25,7 @@
 | 특정 작성자나 단어로 찾으려면? | 역색인에서 후보 ID 조회 |
 | 날짜나 작성자로 순서를 바꾸려면? | 직접 구현한 안정 병합 정렬 |
 
-메모리의 사전에 커밋을 저장하고 브랜치마다 끝 커밋의 ID를 관리한다. [저장소](../../repository.py) · [그래프](../../graph.py) · [역색인](../../search_index.py) · [정렬](../../sorting.py)
+메모리의 사전에 커밋을 저장하고 브랜치마다 끝 커밋의 ID를 관리한다. [저장소](../../src/mini_git/repository.py) · [그래프](../../src/mini_git/graph.py) · [역색인](../../src/mini_git/search_index.py) · [정렬](../../src/mini_git/sorting.py)
 
 ---
 
@@ -38,7 +38,7 @@ flowchart LR
     User[사용자 터미널] -->|표준 입력| CLI
     CLI -->|결과 또는 오류 출력| User
     subgraph Process[Python 프로세스]
-        CLI[main.py 명령 파서] --> Store[Repository]
+        CLI[main.py → cli.py 명령 파서] --> Store[Repository]
         CLI --> Graph[graph.py]
         CLI --> Sort[sorting.py]
         Store -->|읽기 전용 커밋 맵| Graph
@@ -47,7 +47,7 @@ flowchart LR
     end
 ```
 
-`Repository`는 커밋·브랜치 끝·HEAD·작성자를 관리한다. 화살표는 입력·출력 또는 데이터 제공 방향을 나타낸다. [CLI](../../main.py) · [저장소](../../repository.py)
+`Repository`는 커밋·브랜치 끝·HEAD·작성자를 관리한다. 화살표는 입력·출력 또는 데이터 제공 방향을 나타낸다. [CLI](../../src/mini_git/cli.py) · [저장소](../../src/mini_git/repository.py)
 
 ---
 
@@ -89,6 +89,8 @@ c000002: 로그인 수정
 ---
 
 ## 06. 시험·평가 근거
+
+[구조 개선 후 검증 기록](../evidence/kp-verification.md) · [평가·발표 연결표](../design/knowledge-map.md)
 
 **두 Python 버전에서 같은 구현을 검증했다.**
 

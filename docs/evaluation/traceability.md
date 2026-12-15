@@ -2,21 +2,23 @@
 
 [공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 원문 절별 요구사항 묶음이며 세부 조건은 원문 우선. 코드와 시험 결과는 구현 커밋 및 로컬 검증 기록으로 연결한다. [최초 실행 기록](../progress.md#단계-07-실제-시험) · [최소 지원 버전 실행 기록](../progress.md#단계-07-후속-실제-시험)
 
+[구조 개선 이후 검증 기록](../evidence/kp-verification.md) · [시험 분류](../../tests/README.md)
+
 ## 필수 요구사항 및 로컬 시험
 
 | REQ-ID | 원문 절 | 요구사항 | TEST-ID / 검증 범위 | 코드·증거 | 상태 |
 |---|---|---|---|---|---|
-| B5-2-R01 | 2.4~2.5, 4.1 | CLI/REPL·대소문자·따옴표·오류·엔트리포인트와 README | B5-2-T01: 실행·파싱·오류·종료 검증 | [CLI](../../main.py) · `ProcessTests`, `CommandTests` | PASS |
-| B5-2-R02 | 4.2 | 커밋 노드 필드·부모·DAG·빠른 조회·세션 내 유일 hash | B5-2-T02: 노드/간선·사이클 방지·고유성 확인 | [저장소](../../repository.py) · `RepositoryTests` 및 사이클 시험 | PASS |
-| B5-2-R03 | 4.3 | 키워드 split/lower 및 author 역색인 2종 | B5-2-T03: 후보 조회·인덱스 갱신·검색 정확성 | [역색인](../../search_index.py) · 토큰·작성자·검색구 시험 | PASS |
-| B5-2-R04 | 4.4 | 표준 정렬 API 금지·비교 기준 변경 | B5-2-T04: 직접 정렬·다중 기준·경계·소스 검토 | [병합 정렬](../../sorting.py) · 안정성 시험 및 `SourceTests` | PASS |
-| B5-2-R05 | 4.5.1~4.5.4 | INIT·BRANCH·SWITCH·COMMIT·HEAD/인덱스 갱신 | B5-2-T05: 초기화·분기·전환·부모·커밋 확인 | [저장소](../../repository.py) · 초기화·분기·재초기화 시험 | PASS |
-| B5-2-R06 | 4.5.5 | LOG 부모가 항상 먼저·4개 필드 식별 | B5-2-T06: 분기/병합 그래프 출력 선후 검증 | [위상 정렬](../../graph.py) · 다중 부모 위치 검증 및 실제 CLI | PASS |
-| B5-2-R07 | 4.5.6 | LOG --sort-by=date/author·동률 자유 | B5-2-T07: 날짜/작성자·동률 및 정렬 결과 검증 | [LOG 옵션](../../main.py) · 날짜·작성자 순서 및 동률 시험 | PASS |
-| B5-2-R08 | 4.5.7 | PATH 무방향 최단 경로·No path·사전순 동률 | B5-2-T08: 연결/단절/동률/동일 노드 경로 검증 | [BFS](../../graph.py) · 다중 경로·단절·동일 노드 및 25,600쌍 대조 | PASS |
-| B5-2-R09 | 4.5.8 | ANCESTORS 모든 조상 | B5-2-T09: 분기·다중 부모·중복·누락 확인 | [조상 탐색](../../graph.py) · 다중 부모·중복·루트 시험 | PASS |
-| B5-2-R10 | 4.5.9~4.5.10 | SEARCH keyword/author 역색인 | B5-2-T10: 토큰·대소문자·작성자·없는 결과 | [역색인](../../search_index.py) · 키워드·작성자·결과 없음 및 실제 CLI | PASS |
-| B5-2-R11 | 6~7 | Python 3.10+·금지 라이브러리/API·독립 함수/클래스·주석·범위 | B5-2-T11: 환경 및 소스 정적 검토·문서·필수 결과물 확인 | [테스트](../../test_mini_git.py) · `SourceTests`와 수동 소스 검토 · [3.10.22·3.12.3 실행](../progress.md#단계-07-후속-실제-시험) · [README](../../README.md) | PASS |
+| B5-2-R01 | 2.4~2.5, 4.1 | CLI/REPL·대소문자·따옴표·오류·엔트리포인트와 README | B5-2-T01: 실행·파싱·오류·종료 검증 | [CLI](../../src/mini_git/cli.py) · `ProcessTests`, `CommandTests` | PASS |
+| B5-2-R02 | 4.2 | 커밋 노드 필드·부모·DAG·빠른 조회·세션 내 유일 hash | B5-2-T02: 노드/간선·사이클 방지·고유성 확인 | [저장소](../../src/mini_git/repository.py) · `RepositoryTests` 및 사이클 시험 | PASS |
+| B5-2-R03 | 4.3 | 키워드 split/lower 및 author 역색인 2종 | B5-2-T03: 후보 조회·인덱스 갱신·검색 정확성 | [역색인](../../src/mini_git/search_index.py) · 토큰·작성자·검색구 시험 | PASS |
+| B5-2-R04 | 4.4 | 표준 정렬 API 금지·비교 기준 변경 | B5-2-T04: 직접 정렬·다중 기준·경계·소스 검토 | [병합 정렬](../../src/mini_git/sorting.py) · 안정성 시험 및 `SourceTests` | PASS |
+| B5-2-R05 | 4.5.1~4.5.4 | INIT·BRANCH·SWITCH·COMMIT·HEAD/인덱스 갱신 | B5-2-T05: 초기화·분기·전환·부모·커밋 확인 | [저장소](../../src/mini_git/repository.py) · 초기화·분기·재초기화 시험 | PASS |
+| B5-2-R06 | 4.5.5 | LOG 부모가 항상 먼저·4개 필드 식별 | B5-2-T06: 분기/병합 그래프 출력 선후 검증 | [위상 정렬](../../src/mini_git/graph.py) · 다중 부모 위치 검증 및 실제 CLI | PASS |
+| B5-2-R07 | 4.5.6 | LOG --sort-by=date/author·동률 자유 | B5-2-T07: 날짜/작성자·동률 및 정렬 결과 검증 | [LOG 옵션](../../src/mini_git/cli.py) · 날짜·작성자 순서 및 동률 시험 | PASS |
+| B5-2-R08 | 4.5.7 | PATH 무방향 최단 경로·No path·사전순 동률 | B5-2-T08: 연결/단절/동률/동일 노드 경로 검증 | [BFS](../../src/mini_git/graph.py) · 다중 경로·단절·동일 노드 및 25,600쌍 대조 | PASS |
+| B5-2-R09 | 4.5.8 | ANCESTORS 모든 조상 | B5-2-T09: 분기·다중 부모·중복·누락 확인 | [조상 탐색](../../src/mini_git/graph.py) · 다중 부모·중복·루트 시험 | PASS |
+| B5-2-R10 | 4.5.9~4.5.10 | SEARCH keyword/author 역색인 | B5-2-T10: 토큰·대소문자·작성자·없는 결과 | [역색인](../../src/mini_git/search_index.py) · 키워드·작성자·결과 없음 및 실제 CLI | PASS |
+| B5-2-R11 | 6~7 | Python 3.10+·금지 라이브러리/API·독립 함수/클래스·주석·범위 | B5-2-T11: 환경 및 소스 정적 검토·문서·필수 결과물 확인 | [소스 제약 시험](../../tests/unit/source_cases.py) · `SourceTests`와 수동 소스 검토 · [3.10.22·3.12.3 실행](../progress.md#단계-07-후속-실제-시험) · [README](../../README.md) | PASS |
 
 ## 평가 문항별 추적 (원문 순서)
 

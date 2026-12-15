@@ -382,3 +382,7 @@ c000001
 | 이번 변경의 `pandoc --from=gfm --to=html5`, 문항·앵커·시연 로그 대조 및 `git diff --check` | PASS. Markdown 11개 렌더링, 링크·앵커, 슬라이드 순서 10개, 13장 목차, 기존 문항 20개, 미체크 항목 40개, CLI 입력과 실제 출력 발췌를 확인했다. |
 
 이번 범위의 제품 시험 신규 실행은 0건이다. 변경 파일은 `README.md`, `docs/progress.md`, `docs/presentation/{slides,script,demo,portfolio}.md`, `docs/evaluation/{EVALUATION_GUIDE,traceability,explanations,rehearsal,checklist}.md`다. 기존 공개 개발 브랜치에 이번 자료를 푸시하는 승인을 받았다.
+
+## MISSION-B52-KP01-KP10-20261216
+
+기존 main 기준점의 필수 기능을 유지하면서 저장소를 분류하고 설계·평가·발표 연결을 보완했다. [구조 개선 검증 기록](evidence/kp-verification.md)과 [통합 설계](design/README.md)를 참고한다. 이전 날짜별 시험 기록과 현재 구조 시험 결과를 구분한다.
