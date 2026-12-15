@@ -4,6 +4,8 @@
 
 [공식 평가](criteria.md) · [추적표](traceability.md) · [실제 로컬 결과](../progress.md#단계-07-후속-실제-시험). 학습자 직접 재현과 공식 채점은 `NOT_VERIFIED`다.
 
+[20문항 핵심 답변](quick-review.md) · [최신 시험/시연 증거](../evidence/final-preparation.md) · [독립 검증 지시문](independent-verification.md)
+
 ## 사전 점검
 
 Python 3.10 이상, 실행 진입점·현재 커밋 확인 후 새 메모리 세션과 가상 데이터 사용. sorted()/list.sort() 등 표준 정렬 API 및 그래프 전용 라이브러리 금지. 저장소 루트에서 `python3 main.py`로 실행한다.

@@ -7,6 +7,7 @@ from tests.integration.command_cases import CommandTests
 from tests.e2e.process_cases import ProcessTests
 from tests.unit.source_cases import SourceTests
 from tests.integration.contract_cases import CompatibilityTests
+from tests.integration.final_prep_cases import FinalPrepTests
 
 if __name__ == "__main__":
     unittest.main()

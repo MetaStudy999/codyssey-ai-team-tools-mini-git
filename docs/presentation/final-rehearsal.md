@@ -13,9 +13,10 @@ python3 -B -m unittest -v
 python3 -B main.py < examples/basic.txt
 ```
 
-- [ ] 시험이 모두 통과하는지 확인한다.
+- [ ] 현재 대상 후보의 시험 36개 및 실제 GitHub Actions 결과를 확인한다. 기준 main의 병합 후 시험은 31개다.
+- [ ] [입문자 코드·그래프](../design/beginner-code-guide.md)와 [공식 20문항 빠른 답변](../evaluation/quick-review.md)을 확인한다.
 - [ ] 공통 부모 경로, 검색 결과, 없는 브랜치 오류 및 후속 커밋을 확인한다.
-- [ ] 발표용 10장 원고, 터미널, [원격 검증 기록](../evidence/kp-verification.md)을 열어 둔다.
+- [ ] 발표용 10장 원고, 터미널, [최종 검증 기록](../evidence/final-preparation.md)을 열어 둔다.
 - [ ] 인터넷 또는 실시간 시연이 실패하면 [기존 실제 로그](demo.md)를 대체 증거로 제시한다. 대체 증거임을 명시한다.
 
 ## 2. 실제 발표 연습

@@ -2,7 +2,7 @@
 
 파일이 언제 어떻게 바뀌었는지 기록하는 작은 프로그램 만들기 — 커밋 그래프, 탐색, 역색인과 정렬 알고리즘으로 버전 관리 원리를 학습한다.
 
-> 필수 Mini Git CLI 구현 완료. KP01~KP10 구조 개선 병합 후 Python 3.10.22·3.12.16 원격 자동 시험 25/25씩 통과. 후속 품질 개선의 시험·커버리지·성능은 [최신 검증 기록](docs/evidence/quality-followup.md), 이전 병합 결과는 [구조 개선 검증](docs/evidence/kp-verification.md)에서 확인한다.
+> 필수 Mini Git CLI 구현 완료. PR #3 병합 후 Python 3.10·3.12 원격 자동 시험 각각 31/31 PASS, 실행 줄 99.3%. [최종 평가 준비 및 최신 증거](docs/evidence/final-preparation.md)에는 FP01~FP10 범위, 후속 36개 후보 시험, 시연 및 분기 그래프 성능을 기록한다. 원격 후보 시험 결과는 해당 PR에서 확인한다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -33,7 +33,7 @@
 [10단계 진행 현황](docs/progress.md)
 
 ## 06. 핵심 기능
-`INIT`, `BRANCH`, `SWITCH`, `COMMIT`, 기본 `LOG`, `PATH`, `ANCESTORS`, 키워드·작성자 `SEARCH`, 날짜·작성자 옵션 `LOG`, `exit`/`quit`을 지원한다. Diff, Merge 및 정렬 알고리즘 비교는 [제12장 선택 실습](docs/labs/12-optional-diff-merge-and-sorting.md)에서 다룬다.
+`INIT`, `BRANCH`, `SWITCH`, `COMMIT`, 기본 `LOG`, `PATH`, `ANCESTORS`, 키워드·작성자 `SEARCH`, 날짜·작성자 옵션 `LOG`, `exit`/`quit`을 지원한다. CLI에는 Diff·Merge 명령이나 두 정렬 알고리즘 비교 기능이 포함되지 않는다. 해당 항목은 필수가 아닌 [제12장 선택 실습](docs/labs/12-optional-diff-merge-and-sorting.md)에서 다룬다.
 
 ## 07. 기술 스택
 Python 3.10 이상, list/dict/set 등 기본 자료형 사용 가능. 그래프 전용 라이브러리 및 sorted()/list.sort() 등 표준 정렬 API 금지.
@@ -50,7 +50,7 @@ INIT으로 main/사용자 설정 → 브랜치와 HEAD 관리 → COMMIT 생성 
 - 그래프 탐색 [graph.py](src/mini_git/graph.py), 역색인 [search_index.py](src/mini_git/search_index.py), 안정 병합 정렬 [sorting.py](src/mini_git/sorting.py)
 - 자동 시험 [시험 분류와 실행 방법](tests/README.md), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [원본 보관](backup/)
 
-[통합 설계 표준](docs/design/README.md) · [요구사항·교안·시험·평가·발표 연결표](docs/design/knowledge-map.md) · [구조 개선 검증](docs/evidence/kp-verification.md)
+[입문자 핵심 코드와 그래프 읽기](docs/design/beginner-code-guide.md) · [통합 설계 표준](docs/design/README.md) · [요구사항·교안·시험·평가·발표 연결표](docs/design/knowledge-map.md) · [구조 개선 검증](docs/evidence/kp-verification.md)
 
 루트 소스 파일은 기존 실행 및 import를 유지하는 호환 진입점이며 실제 구현은 `src/mini_git/`에 있다. 기존 `backup/`은 보존한다.
 
@@ -218,7 +218,7 @@ QUIT
 위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [CLI 시연 절차와 실제 로그](docs/presentation/demo.md)
 
 ## 15. 기능 시험 및 검증
-[후속 품질 검증](docs/evidence/quality-followup.md) · [구조 개선 최종 원격 검증](docs/evidence/kp-verification.md#kp01kp10-최종-원격-검증-및-병합-기록) · [시험 지도](tests/README.md)
+[최종 평가 준비 확인](docs/evidence/final-preparation.md) · [후속 품질 검증](docs/evidence/quality-followup.md) · [구조 개선 최종 원격 검증](docs/evidence/kp-verification.md#kp01kp10-최종-원격-검증-및-병합-기록) · [시험 지도](tests/README.md)
 
 ```bash
 python3 -B -m unittest -v
@@ -231,7 +231,7 @@ python3 -B -m unittest -v
 
 공식 체크리스트 20문항에 로컬 시험 또는 코드 설명 근거를 연결했다. 학습자 직접 설명·재현 여부는 `NOT_VERIFIED`다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 절차](docs/evaluation/reproduction.md) · [학습자 체크리스트](docs/evaluation/checklist.md) · [모의 평가](docs/evaluation/rehearsal.md)
+[20문항 핵심 답변](docs/evaluation/quick-review.md) · [독립 검증 절차](docs/evaluation/independent-verification.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 절차](docs/evaluation/reproduction.md) · [학습자 체크리스트](docs/evaluation/checklist.md) · [모의 평가](docs/evaluation/rehearsal.md)
 
 ## 17. 트러블슈팅
 HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼동, 최단 경로 동률, 역색인 갱신 누락, 정렬 API 금지 위반을 우선 확인한다.
