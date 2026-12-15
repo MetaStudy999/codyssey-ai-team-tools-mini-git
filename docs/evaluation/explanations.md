@@ -12,7 +12,7 @@
 
 `INIT`에서 `Repository.reset`이 빈 커밋 맵과 색인을 만들고, 브랜치 맵을 `main: None`으로 초기화한 뒤 HEAD와 작성자를 설정한다. 첫 커밋은 부모가 없다.
 
-[Repository.reset](../../src/mini_git/repository.py#L26) · [초기화 시연](../presentation/demo.md#1-시작-및-분기)
+[Repository.reset](../../src/mini_git/repository.py#L27) · [초기화 시연](../presentation/demo.md#1-시작-및-분기)
 
 [답변](answers.md#b5-2-e01) · [재현 명령](reproduction.md#b5-2-e01) · [검증 결과](evidence.md#b5-2-e01)
 
@@ -26,7 +26,7 @@
 
 `branch`는 현재 끝 ID를 새 이름에 복사하고, `switch`는 HEAD를 바꾼다. `commit`은 활성 브랜치의 끝을 부모로 연결한 뒤 해당 끝을 새 노드로 옮긴다.
 
-[브랜치와 커밋](../../src/mini_git/repository.py#L72) · [두 브랜치 시연](../presentation/demo.md#1-시작-및-분기)
+[브랜치와 커밋](../../src/mini_git/repository.py#L84) · [두 브랜치 시연](../presentation/demo.md#1-시작-및-분기)
 
 [답변](answers.md#b5-2-e02) · [재현 명령](reproduction.md#b5-2-e02) · [검증 결과](evidence.md#b5-2-e02)
 
@@ -40,7 +40,7 @@
 
 `parent_first`는 모든 부모가 출력된 커밋을 대기열에 넣는다. `format_log`는 그 순서대로 커밋 ID, 작성자, 시각, 메시지를 출력한다.
 
-[부모 우선 LOG](../../src/mini_git/graph.py#L10) · [기본 로그 관측](../presentation/demo.md#2-탐색과-검색)
+[부모 우선 LOG](../../src/mini_git/graph.py#L15) · [기본 로그 관측](../presentation/demo.md#2-탐색과-검색)
 
 [답변](answers.md#b5-2-e03) · [재현 명령](reproduction.md#b5-2-e03) · [검증 결과](evidence.md#b5-2-e03)
 
@@ -54,7 +54,7 @@
 
 `shortest_path`는 끝점에서 무방향 BFS를 실행해 거리 맵을 만든다. 복원 시 거리가 1 줄어드는 이웃 가운데 다음 `ID->` 구간이 사전순으로 먼저인 후보를 고른다. 두 끝점이 단절되면 CLI는 `No path`를 출력한다.
 
-[최단 경로](../../src/mini_git/graph.py#L34) · [연결·단절 출력](../presentation/demo.md#2-탐색과-검색)
+[최단 경로](../../src/mini_git/graph.py#L40) · [연결·단절 출력](../presentation/demo.md#2-탐색과-검색)
 
 [답변](answers.md#b5-2-e04) · [재현 명령](reproduction.md#b5-2-e04) · [검증 결과](evidence.md#b5-2-e04)
 
@@ -68,7 +68,7 @@
 
 `ancestors`는 스택으로 부모 링크를 따라가며 방문 집합을 유지한다. 시작 ID를 먼저 방문 집합에 넣어서 출력에서 제외하고 공유된 조상은 한 번만 추가한다.
 
-[부모 방향 탐색](../../src/mini_git/graph.py#L72) · [조상 출력](../presentation/demo.md#2-탐색과-검색)
+[부모 방향 탐색](../../src/mini_git/graph.py#L78) · [조상 출력](../presentation/demo.md#2-탐색과-검색)
 
 [답변](answers.md#b5-2-e05) · [재현 명령](reproduction.md#b5-2-e05) · [검증 결과](evidence.md#b5-2-e05)
 
@@ -82,7 +82,7 @@
 
 `SEARCH`는 소문자로 정규화한 토큰이나 정확한 작성자 이름으로 후보를 조회한다. 여러 단어는 후보 메시지에서 연속된 토큰을 확인한다. 날짜 또는 작성자 옵션은 키를 골라 안정 병합 정렬한다.
 
-[검색 색인](../../src/mini_git/search_index.py#L19) · [정렬 옵션](../../src/mini_git/cli.py#L31)
+[검색 색인](../../src/mini_git/search_index.py#L25) · [정렬 옵션](../../src/mini_git/cli.py#L32)
 
 [답변](answers.md#b5-2-e06) · [재현 명령](reproduction.md#b5-2-e06) · [검증 결과](evidence.md#b5-2-e06)
 
@@ -96,7 +96,7 @@
 
 `Repository`는 커밋 ID→노드 사전과 브랜치 이름→끝 ID 사전을 가진다. HEAD는 활성 브랜치 이름, 작성자는 새 커밋에 기록할 이름이다. 조회 작업에는 읽기 전용 커밋 맵을 전달한다.
 
-[저장소 상태](../../src/mini_git/repository.py#L19) · [동작 구조](../presentation/slides.md#03-아키텍처)
+[저장소 상태](../../src/mini_git/repository.py#L20) · [동작 구조](../presentation/slides.md#03-아키텍처)
 
 [답변](answers.md#b5-2-e07) · [재현 명령](reproduction.md#b5-2-e07) · [검증 결과](evidence.md#b5-2-e07)
 
@@ -110,7 +110,7 @@
 
 `get`의 커밋 ID 사전 조회는 평균 O(1)이다. `_next_hash`가 세션 카운터를 증가시키고 기존 ID이면 다음 후보를 시도한다. 재초기화 뒤에도 기존 카운터를 이어 쓴다.
 
-[ID 생성과 조회](../../src/mini_git/repository.py#L39)
+[ID 생성과 조회](../../src/mini_git/repository.py#L50)
 
 [답변](answers.md#b5-2-e08) · [재현 명령](reproduction.md#b5-2-e08) · [검증 결과](evidence.md#b5-2-e08)
 
@@ -124,7 +124,7 @@
 
 `add_commit`은 먼저 부모 참조와 시각을 검증한 뒤 새 커밋을 만들고 `SearchIndex.add`를 호출한다. 하나의 메시지에서 같은 소문자 토큰은 한 번만 등록한다.
 
-[커밋 저장](../../src/mini_git/repository.py#L51) · [갱신 함수](../../src/mini_git/search_index.py#L8)
+[커밋 저장](../../src/mini_git/repository.py#L62) · [갱신 함수](../../src/mini_git/search_index.py#L14)
 
 [답변](answers.md#b5-2-e09) · [재현 명령](reproduction.md#b5-2-e09) · [검증 결과](evidence.md#b5-2-e09)
 
@@ -138,7 +138,7 @@
 
 세 명령은 같은 커밋 맵을 사용한다. `child_index`로 얻은 부모→자식 매핑은 LOG와 PATH에 쓰인다. ANCESTORS는 공유 노드에 있는 부모 튜플을 직접 읽는다.
 
-[자식 인덱스](../../src/mini_git/graph.py#L1) · [명령 분기](../../src/mini_git/cli.py#L31)
+[자식 인덱스](../../src/mini_git/graph.py#L6) · [명령 분기](../../src/mini_git/cli.py#L32)
 
 [답변](answers.md#b5-2-e10) · [재현 명령](reproduction.md#b5-2-e10) · [검증 결과](evidence.md#b5-2-e10)
 
@@ -152,7 +152,7 @@
 
 `add_commit`의 문서 문자열은 기존 부모를 요구하는 계약을 적는다. `shortest_path`는 반환과 ID 형식의 제약을 적고, 복원 코드의 주석은 사전순 비교에 화살표를 포함하는 이유를 설명한다.
 
-[등록 계약](../../src/mini_git/repository.py#L51) · [경로 복원 주석](../../src/mini_git/graph.py#L34)
+[등록 계약](../../src/mini_git/repository.py#L62) · [경로 복원 주석](../../src/mini_git/graph.py#L40)
 
 [답변](answers.md#b5-2-e11) · [재현 명령](reproduction.md#b5-2-e11) · [검증 결과](evidence.md#b5-2-e11)
 
@@ -166,7 +166,7 @@
 
 변경할 수 없는 커밋 노드는 이미 저장된 노드만 부모로 가리킨다. 부모 방향으로는 생성 순서가 앞서므로 순환이 불가능하다. 순환을 직접 구성한 별도 시험에서 위상 정렬의 오류가 검출됐다.
 
-[불변 커밋](../../src/mini_git/repository.py) · [부모 검증](../../src/mini_git/repository.py#L51) · [순환 검출](../../src/mini_git/graph.py#L10)
+[불변 커밋](../../src/mini_git/repository.py) · [부모 검증](../../src/mini_git/repository.py#L62) · [순환 검출](../../src/mini_git/graph.py#L15)
 
 [답변](answers.md#b5-2-e12) · [재현 명령](reproduction.md#b5-2-e12) · [검증 결과](evidence.md#b5-2-e12)
 
@@ -180,7 +180,7 @@
 
 `parent_first`에서 진입 차수는 미출력 부모 수다. 진입 차수 0인 노드를 출력하고 자식의 남은 부모 수를 줄인다. 각 노드와 간선을 확인하는 비용은 O(V+E)다.
 
-[Kahn 위상 정렬](../../src/mini_git/graph.py#L10)
+[Kahn 위상 정렬](../../src/mini_git/graph.py#L15)
 
 [답변](answers.md#b5-2-e13) · [재현 명령](reproduction.md#b5-2-e13) · [검증 결과](evidence.md#b5-2-e13)
 
@@ -194,7 +194,7 @@
 
 부모와 자식을 양방향 이웃으로 구성한 뒤 도착점에서 BFS를 실행한다. 형제 사이에서는 부모로 올라간 뒤 다른 자식으로 내려갈 수 있다. 도착점까지 1씩 감소하는 거리로 경로를 복원한다.
 
-[무방향 이웃과 BFS](../../src/mini_git/graph.py#L28) · [연결·단절 출력](../presentation/demo.md#2-탐색과-검색)
+[무방향 이웃과 BFS](../../src/mini_git/graph.py#L33) · [연결·단절 출력](../presentation/demo.md#2-탐색과-검색)
 
 [답변](answers.md#b5-2-e14) · [재현 명령](reproduction.md#b5-2-e14) · [검증 결과](evidence.md#b5-2-e14)
 
@@ -208,7 +208,7 @@
 
 `merge_sort`는 입력을 반으로 나누고 각 층에서 총 O(n) 비교를 수행한다. 평균·최악은 O(n log n)이며, 키가 같으면 왼쪽 원소를 먼저 넣어 기존 순서를 보존한다.
 
-[직접 구현한 병합 정렬](../../src/mini_git/sorting.py#L1)
+[직접 구현한 병합 정렬](../../src/mini_git/sorting.py#L6)
 
 [답변](answers.md#b5-2-e15) · [재현 명령](reproduction.md#b5-2-e15) · [검증 결과](evidence.md#b5-2-e15)
 
@@ -222,7 +222,7 @@
 
 단일 토큰의 색인 후보 조회와 노드 조립 비용은 평균 O(1+k)이며 k는 후보 수다. 색인은 커밋 등록마다 갱신하고 추가 메모리를 사용한다. 메시지 형식의 최종 출력 비용은 별도로 든다.
 
-[후보 조회](../../src/mini_git/search_index.py#L19) · [색인·순회 실측](../progress.md#검색-및-10배-입력-실측)
+[후보 조회](../../src/mini_git/search_index.py#L25) · [색인·순회 실측](../progress.md#검색-및-10배-입력-실측)
 
 [답변](answers.md#b5-2-e16) · [재현 명령](reproduction.md#b5-2-e16) · [검증 결과](evidence.md#b5-2-e16)
 
@@ -236,7 +236,7 @@
 
 100개에서 1,000개로 늘린 선형 이력에서는 기본 LOG·PATH·날짜 정렬 시간이 증가했다. 반복 조회의 자식 인덱스 유지나 출력 범위 제한은 개선 후보이며, 실측은 검색 후보 1건과 터미널 출력 제외 조건이다.
 
-[측정 조건과 결과](../progress.md#검색-및-10배-입력-실측) · [자식 인덱스 생성](../../src/mini_git/graph.py#L1)
+[측정 조건과 결과](../progress.md#검색-및-10배-입력-실측) · [자식 인덱스 생성](../../src/mini_git/graph.py#L6)
 
 [답변](answers.md#b5-2-e17) · [재현 명령](reproduction.md#b5-2-e17) · [검증 결과](evidence.md#b5-2-e17)
 
@@ -250,7 +250,7 @@
 
 부모 방향 전용으로 바꾼다고 가정하면 형제 사이에서 부모→다른 자식 단계가 사라진다. 현 구조의 역방향 BFS를 유지할 경우 거리 계산에는 자식만, 출발점에서 경로를 복원할 때는 부모만 읽는다.
 
-[현재 무방향 PATH](../../src/mini_git/graph.py#L34) · [현재 부모 방향 ANCESTORS](../../src/mini_git/graph.py#L72)
+[현재 무방향 PATH](../../src/mini_git/graph.py#L40) · [현재 부모 방향 ANCESTORS](../../src/mini_git/graph.py#L78)
 
 [답변](answers.md#b5-2-e18) · [재현 명령](reproduction.md#b5-2-e18) · [검증 결과](evidence.md#b5-2-e18)
 
@@ -264,7 +264,7 @@
 
 작성자 옵션에 부모 선후 제약을 추가하는 가정에서는 진입 차수 0인 후보끼리 작성자 우선순위를 적용한다. 부모보다 작성자 순서가 앞서는 자식은 그 부모가 처리된 뒤에야 후보에 들어간다.
 
-[현재 기본 위상 정렬](../../src/mini_git/graph.py#L10) · [현재 작성자·날짜 옵션](../../src/mini_git/cli.py)
+[현재 기본 위상 정렬](../../src/mini_git/graph.py#L15) · [현재 작성자·날짜 옵션](../../src/mini_git/cli.py)
 
 [답변](answers.md#b5-2-e19) · [재현 명령](reproduction.md#b5-2-e19) · [검증 결과](evidence.md#b5-2-e19)
 
@@ -278,7 +278,7 @@
 
 현재 방식은 같은 명령 순서에서 같은 카운터 ID 후보를 재현한다. 난수 방식으로 바꾼다는 가정에서는 생성기를 주입해 충돌과 재시도를 제어하고, CLI 시험은 실제 출력에서 얻은 ID를 다음 명령에 사용한다.
 
-[현재 카운터](../../src/mini_git/repository.py#L39)
+[현재 카운터](../../src/mini_git/repository.py#L50)
 
 [답변](answers.md#b5-2-e20) · [재현 명령](reproduction.md#b5-2-e20) · [검증 결과](evidence.md#b5-2-e20)
 

@@ -2,7 +2,7 @@
 
 [공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 원문 절별 요구사항 묶음이며 세부 조건은 원문 우선. 코드와 시험 결과는 구현 커밋 및 로컬 검증 기록으로 연결한다. [최초 실행 기록](../progress.md#단계-07-실제-시험) · [최소 지원 버전 실행 기록](../progress.md#단계-07-후속-실제-시험)
 
-[구조 개선 이후 검증 기록](../evidence/kp-verification.md) · [시험 분류](../../tests/README.md)
+[구조 개선 이후 검증 기록](../evidence/kp-verification.md) · [후속 품질 검증](../evidence/quality-followup.md) · [시험 분류](../../tests/README.md)
 
 ## 필수 요구사항 및 로컬 시험
 

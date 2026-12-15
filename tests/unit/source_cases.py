@@ -7,7 +7,7 @@ class SourceTests(unittest.TestCase):
     def test_only_allowed_imports_and_no_standard_sort_calls(self):
         # 호환 진입점뿐 아니라 제품의 실제 구현 전체를 확인한다.
         modules = {'main', 'repository', 'graph', 'sorting', 'search_index', 'cli'}
-        allowed_imports = modules | {'shlex', 'dataclasses', 'datetime', 'types'}
+        allowed_imports = modules | {'shlex', 'dataclasses', 'datetime', 'types', 'typing'}
         allowed_imports |= {'src.mini_git.' + name for name in modules}
         paths = [ROOT / (name + '.py') for name in modules if name != 'cli']
         paths.extend((ROOT / 'src').rglob('*.py'))

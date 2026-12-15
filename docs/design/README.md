@@ -1,6 +1,6 @@
 # B5-2 통합 설계 표준
 
-[공식 미션](../mission.md) · [학습 목차](../../README.md#13-장별-따라하기) · [공식 평가](../evaluation/criteria.md) · [시험 근거](../evidence/kp-verification.md)
+[공식 미션](../mission.md) · [학습 목차](../../README.md#13-장별-따라하기) · [공식 평가](../evaluation/criteria.md) · [시험 근거](../evidence/kp-verification.md) · [후속 품질 검증](../evidence/quality-followup.md)
 
 제품은 Python 3.10 이상에서 작동하는 메모리 기반 커밋 메타데이터 시뮬레이터다. 실제 Git 파일·네트워크·영속 저장은 범위 밖이다. 선택 과제는 제12장 실습에 유지한다. 기존 실행 명령과 import 경로를 유지하며 실제 구현은 `src/mini_git/`에 한 곳만 둔다.
 

@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Existing and compatibility regression
-        run: bash scripts/verify.sh
+      - name: Regression and executable-line coverage
+        run: python -B scripts/coverage_report.py

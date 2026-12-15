@@ -1,7 +1,13 @@
-def merge_sort(items, key):
+from typing import Any, Callable, Sequence, TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sort(items: Sequence[T], key: Callable[[T], Any]) -> list[T]:
     """병합 정렬(Merge Sort): key 기준의 안정 정렬 결과를 새 목록으로 반환한다.
 
     평균·최악 시간 O(n log n), 보조 공간 O(n). 원본은 변경하지 않는다.
+    key는 서로 <= 비교할 수 있는 값(예: 날짜, 이름)을 반환해야 한다.
     """
     if len(items) <= 1:
         return list(items)
