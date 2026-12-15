@@ -45,10 +45,14 @@ CLI/REPL → `MiniGit.execute` → 저장소(커밋·브랜치·HEAD·사용자�
 INIT으로 main/사용자 설정 → 브랜치와 HEAD 관리 → COMMIT 생성 및 역색인 갱신 → LOG 부모 우선 출력 → PATH는 부모 간선을 무방향으로 탐색하고 동률은 경로 문자열 사전순 선택.
 
 ## 10. 프로젝트 구조
-- 명령 파서 및 실행 진입점 [main.py](main.py)
-- 커밋·브랜치·HEAD 상태 [repository.py](repository.py)
-- 그래프 탐색 [graph.py](graph.py), 역색인 [search_index.py](search_index.py), 안정 병합 정렬 [sorting.py](sorting.py)
-- 자동 시험 [test_mini_git.py](test_mini_git.py), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [원본 보관](backup/)
+- 실행 시작점 [main.py](main.py) · 실제 명령 파서 [cli.py](src/mini_git/cli.py)
+- 커밋·브랜치·HEAD 상태 [repository.py](src/mini_git/repository.py)
+- 그래프 탐색 [graph.py](src/mini_git/graph.py), 역색인 [search_index.py](src/mini_git/search_index.py), 안정 병합 정렬 [sorting.py](src/mini_git/sorting.py)
+- 자동 시험 [시험 분류와 실행 방법](tests/README.md), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [원본 보관](backup/)
+
+[통합 설계 표준](docs/design/README.md) · [요구사항·교안·시험·평가·발표 연결표](docs/design/knowledge-map.md) · [구조 개선 검증](docs/evidence/kp-verification.md)
+
+루트 소스 파일은 기존 실행 및 import를 유지하는 호환 진입점이며 실제 구현은 `src/mini_git/`에 있다. 기존 `backup/`은 보존한다.
 
 ## 11. 개발환경
 Python 3.10 이상. 기본 자료형·문자열·파일 입출력·시간 처리 허용. 메모리상 동작으로 충분하며 네트워크 및 파일 추적은 범위 밖.
@@ -214,6 +218,8 @@ QUIT
 위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [CLI 시연 절차와 실제 로그](docs/presentation/demo.md)
 
 ## 15. 기능 시험 및 검증
+[최신 구조 변경의 시험 결과 및 제한](docs/evidence/kp-verification.md) · [시험 지도](tests/README.md)
+
 ```bash
 python3 -B -m unittest -v
 ```

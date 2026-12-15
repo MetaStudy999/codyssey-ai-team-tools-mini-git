@@ -4,13 +4,15 @@
 
 [공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 로컬 코드·시험 VERIFIED. 학습자 직접 수행 NOT_VERIFIED.
 
+[최신 구조 개선 검증](../evidence/kp-verification.md)
+
 ## B5-2-E01
 
 **공식 질의:** `INIT <user_name>` 실행 후 `main` 브랜치/HEAD/현재 사용자 설정이 정상적으로 초기화되어 있는가?
 
 main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E02
 
@@ -18,7 +20,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 공통 부모와 main/feature의 독립적인 브랜치 끝. 로컬 PASS.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E03
 
@@ -26,7 +28,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 순서를 뒤집은 다중 부모 그래프의 모든 간선 선후. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E04
 
@@ -34,7 +36,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 25,600쌍의 최소 경로와 사전순, CLI의 No path 및 동일 노드. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E05
 
@@ -42,7 +44,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 다중 부모의 모든 조상과 공통 조상 중복 제거. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E06
 
@@ -50,7 +52,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 키워드·작성자·연속 토큰과 실제 날짜/작성자 순서. 로컬 PASS.
 
-코드 [search_index.py](../../search_index.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [search_index.py](../../src/mini_git/search_index.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E07
 
@@ -58,7 +60,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 커밋 맵, 브랜치 맵, HEAD, 작성자에서 읽은 초기화·분기 상태. 로컬 PASS.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E08
 
@@ -66,7 +68,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 충돌 후보 건너뛰기, 조회 및 초기화 후 ID 유지. 로컬 PASS.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E09
 
@@ -74,7 +76,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 중복 토큰 안의 고유한 후보 및 잘못된 부모 등록 뒤 인덱스 보존. 로컬 PASS.
 
-코드 [search_index.py](../../search_index.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [search_index.py](../../src/mini_git/search_index.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E10
 
@@ -82,7 +84,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 같은 커밋 맵을 사용하는 로그·경로·조상 명령 실제 출력. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E11
 
@@ -90,7 +92,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 문서 문자열과 실행 안내를 수동 검토했다. Python 3.10.22·3.12.3에서 저장소 진입점과 금지 API 소스 검사 PASS.
 
-코드 [main.py](../../main.py) · [시험](../../test_mini_git.py) · [버전별 실행 근거](../progress.md#단계-07-후속-실제-시험)
+코드 [main.py](../../src/mini_git/cli.py) · [시험 지도](../../tests/README.md) · [버전별 실행 근거](../progress.md#단계-07-후속-실제-시험)
 
 ## B5-2-E12
 
@@ -98,7 +100,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 기존 부모 조건과 별도 주입한 순환 그래프 오류. 로컬 PASS.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E13
 
@@ -106,7 +108,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 진입 차수 방식이 모든 부모의 출력 선후를 보장. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E14
 
@@ -114,7 +116,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 부모·자식 방향의 최단 경로 및 형제 브랜치 사이의 실제 PATH. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E15
 
@@ -122,7 +124,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 동률에서 입력 상대 순서 유지와 금지 API 검사. 로컬 PASS.
 
-코드 [sorting.py](../../sorting.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [sorting.py](../../src/mini_git/sorting.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E16
 
@@ -130,7 +132,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 역색인 단위 검증 및 100/1,000개 데이터에서 순회 조회와 동일 후보 확인. 로컬 PASS.
 
-코드 [search_index.py](../../search_index.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [search_index.py](../../src/mini_git/search_index.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E17
 
@@ -138,7 +140,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 100개와 1,000개의 기본 LOG·PATH·날짜 정렬 실행 시간. 그래프 및 정렬의 비용 분석. 로컬 PASS.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E18
 
@@ -146,7 +148,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 형제 커밋 PATH와 부모만 따라가는 ANCESTORS 출력으로 방향 변경 설명. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E19
 
@@ -154,7 +156,7 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정렬 설명. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
-코드 [graph.py](../../graph.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
 ## B5-2-E20
 
@@ -162,4 +164,4 @@ Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정�
 
 기존 카운터 재현성과 충돌 검사를 근거로 난수 생성 시 시험 전략 설명. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
-코드 [repository.py](../../repository.py) · [시험](../../test_mini_git.py) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
