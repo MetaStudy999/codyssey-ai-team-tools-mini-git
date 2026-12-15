@@ -390,3 +390,7 @@ c000001
 ## MISSION-B52-QUALITY-FOLLOWUP-20261216
 
 저장소 자체 평가의 6개 보완 사항을 승인 범위 안에서 개선했다. [후속 품질 검증 기록](evidence/quality-followup.md) · [확장 실측](design/algorithm-design.md#후속-성능메모리-확대-실측) · [발표 리허설](presentation/final-rehearsal.md). 공식 미션과 평가 원문, 13장 교안·실습 및 기존 KP01–KP10 완료 상태를 유지한다.
+
+## FP01–FP10 최종 평가 준비
+
+[최종 준비 검증 기록](evidence/final-preparation.md) 및 [독립 검증 지시문](evaluation/independent-verification.md)을 기준으로 관리한다. 기존 제품 변경 없음, 후보 36/36 PASS. 사용자 직접 발표와 별도 모델 독립 검증은 NOT_VERIFIED. 원격 후보 시험 및 병합은 실제 PR 근거 확인 후 기록한다.

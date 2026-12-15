@@ -9,6 +9,7 @@
 | 단위: 금지 API 및 3.10 문법 | [source_cases.py](unit/source_cases.py) |
 | 통합: 명령 입력·상태 보호 | [command_cases.py](integration/command_cases.py) |
 | 통합: 옛 import·시간대 오류·커밋·브랜치·HEAD·검색 색인 보호·REPL | [contract_cases.py](integration/contract_cases.py) |
+| 최종 추가 시험 | [final_prep_cases.py](integration/final_prep_cases.py) |
 | 전체 실행(E2E): 실제 하위 프로세스 | [process_cases.py](e2e/process_cases.py) |
 
 [요구사항·평가 추적표](../docs/evaluation/traceability.md) · [검증 기록](../docs/evidence/kp-verification.md)
