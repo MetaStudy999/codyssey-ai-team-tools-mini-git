@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from types import MappingProxyType
+from typing import Iterable, Mapping
 
 from .search_index import SearchIndex
 
@@ -19,22 +20,32 @@ class Commit:
 class Repository:
     """커밋·브랜치 끝·현재 브랜치(HEAD)·작성자·역색인의 상태를 관리한다."""
 
-    def __init__(self, author: str):
+    def __init__(self, author: str) -> None:
         self._counter = 0
         self.reset(author)
 
     def reset(self, author: str) -> None:
         """이력을 초기화한다. 세션의 ID 카운터는 그대로 유지한다."""
-        self._commits = {}
-        self.branches = {'main': None}
-        self.head = 'main'
+        self._commits: dict[str, Commit] = {}
+        self._branches: dict[str, str | None] = {'main': None}
+        self._head = 'main'
         self.author = author
         self._index = SearchIndex()
 
     @property
-    def commits(self):
+    def commits(self) -> Mapping[str, Commit]:
         """탐색 함수에 읽기 전용 커밋 사전을 제공한다."""
         return MappingProxyType(self._commits)
+
+    @property
+    def branches(self) -> Mapping[str, str | None]:
+        """브랜치별 끝 커밋을 읽기 전용으로 조회한다."""
+        return MappingProxyType(self._branches)
+
+    @property
+    def head(self) -> str:
+        """현재 브랜치 이름을 조회한다. 변경은 switch()로만 한다."""
+        return self._head
 
     def _next_hash(self) -> str:
         """세션 내 사용하지 않은 순번 기반 ID를 생성한다(암호학적 해시 아님)."""
@@ -48,7 +59,8 @@ class Repository:
         """ID로 커밋을 조회한다. 없으면 KeyError가 발생한다."""
         return self._commits[commit_hash]
 
-    def add_commit(self, message, parents=(), timestamp=None):
+    def add_commit(self, message: str, parents: Iterable[str] = (),
+                   timestamp: datetime | None = None) -> Commit:
         """기존 부모를 참조하는 커밋을 생성하고 검색 색인에 등록한다.
 
         부모 중복·존재 여부와 시간대 정보를 검증한 후에만 저장한다.
@@ -71,21 +83,21 @@ class Repository:
 
     def branch(self, name: str) -> None:
         """현재 브랜치의 끝 커밋을 새 브랜치에 복사한다. HEAD는 이동하지 않는다."""
-        if name in self.branches:
+        if name in self._branches:
             raise ValueError('Branch already exists: ' + name)
-        self.branches[name] = self.branches[self.head]
+        self._branches[name] = self._branches[self._head]
 
     def switch(self, name: str) -> None:
         """존재하는 브랜치로 HEAD를 이동한다."""
-        if name not in self.branches:
+        if name not in self._branches:
             raise ValueError('Unknown branch: ' + name)
-        self.head = name
+        self._head = name
 
     def commit(self, message: str) -> Commit:
         """현재 브랜치에 커밋을 추가하고 해당 브랜치의 끝만 이동한다."""
-        tip = self.branches[self.head]
+        tip = self._branches[self._head]
         node = self.add_commit(message, () if tip is None else (tip,))
-        self.branches[self.head] = node.hash
+        self._branches[self._head] = node.hash
         return node
 
     def search_keyword(self, query: str) -> list[Commit]:

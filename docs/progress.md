@@ -386,3 +386,7 @@ c000001
 ## MISSION-B52-KP01-KP10-20261216
 
 기존 main 기준점의 필수 기능을 유지하면서 저장소를 분류하고 설계·평가·발표 연결을 보완했다. [구조 개선 검증 기록](evidence/kp-verification.md)과 [통합 설계](design/README.md)를 참고한다. 이전 날짜별 시험 기록과 현재 구조 시험 결과를 구분한다.
+
+## MISSION-B52-QUALITY-FOLLOWUP-20261216
+
+저장소 자체 평가의 6개 보완 사항을 승인 범위 안에서 개선했다. [후속 품질 검증 기록](evidence/quality-followup.md) · [확장 실측](design/algorithm-design.md#후속-성능메모리-확대-실측) · [발표 리허설](presentation/final-rehearsal.md). 공식 미션과 평가 원문, 13장 교안·실습 및 기존 KP01–KP10 완료 상태를 유지한다.

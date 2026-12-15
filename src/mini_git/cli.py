@@ -1,7 +1,8 @@
 import shlex
+from typing import Callable, Iterable
 
 from .graph import ancestors, parent_first, shortest_path
-from .repository import Repository
+from .repository import Commit, Repository
 from .sorting import merge_sort
 
 
@@ -16,7 +17,7 @@ SORT_KEYS = {
 AUTHOR_OPTION = '--author='
 
 
-def format_log(nodes) -> str:
+def format_log(nodes: Iterable[Commit]) -> str:
     """입력 순서대로 커밋 ID, 작성자, 시간, 메시지를 출력 문자열로 만든다."""
     return '\n'.join(f'commit {node.hash} ({node.author}, {node.timestamp.isoformat()})\n'
                      f'{node.message}' for node in nodes)
@@ -25,8 +26,8 @@ def format_log(nodes) -> str:
 class MiniGit:
     """명령줄 인터페이스(CLI) 한 세션의 입력 검증과 명령 실행을 담당한다."""
 
-    def __init__(self):
-        self.repo = None
+    def __init__(self) -> None:
+        self.repo: Repository | None = None
 
     def execute(self, line: str) -> str:
         """입력 한 줄을 해석하여 결과 또는 정해진 오류 메시지를 반환한다.
@@ -85,7 +86,7 @@ class MiniGit:
                 return format_log(merge_sort(list(repo.commits.values()), SORT_KEYS[args[0]]))
             return format_log(parent_first(repo.commits))
         if cmd == 'SEARCH':
-            return self._search(args[0])
+            return self._search(repo, args[0])
         try:
             if cmd == 'PATH':
                 result = shortest_path(repo.commits, *args)
@@ -94,19 +95,20 @@ class MiniGit:
         except KeyError as error:
             return 'Unknown commit: ' + error.args[0]
 
-    def _search(self, query: str) -> str:
+    def _search(self, repo: Repository, query: str) -> str:
         """작성자 옵션이나 키워드로 조회하여 검색 결과 문자열을 반환한다."""
         if query.startswith(AUTHOR_OPTION):
-            nodes = self.repo.search_author(query[len(AUTHOR_OPTION):])
+            nodes = repo.search_author(query[len(AUTHOR_OPTION):])
         else:
-            nodes = self.repo.search_keyword(query)
+            nodes = repo.search_keyword(query)
         if not nodes:
             return 'Found 0 commits'
         return '\n'.join([f'Found {len(nodes)} commits:']
                          + [f'{node.hash}: {node.message}' for node in nodes])
 
 
-def repl(git=None, reader=input, writer=print):
+def repl(git: MiniGit | None = None, reader: Callable[[str], str] = input,
+         writer: Callable[[str], None] = print) -> None:
     """반복 입력 실행(REPL): 종료 명령 또는 입력 종료까지 결과를 출력한다."""
     git = MiniGit() if git is None else git
     while True:

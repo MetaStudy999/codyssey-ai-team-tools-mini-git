@@ -1,4 +1,9 @@
-def child_index(nodes):
+from typing import Iterator, Mapping
+
+from .repository import Commit
+
+
+def child_index(nodes: Mapping[str, Commit]) -> dict[str, list[str]]:
     """부모 링크를 뒤집어 각 커밋의 자식 목록을 만든다."""
     children = {commit_hash: [] for commit_hash in nodes}
     for commit_hash, node in nodes.items():
@@ -7,7 +12,7 @@ def child_index(nodes):
     return children
 
 
-def parent_first(nodes):
+def parent_first(nodes: Mapping[str, Commit]) -> list[Commit]:
     """칸(Kahn)의 위상 정렬: 모든 부모가 출력된 커밋만 출력한다."""
     remaining = {commit_hash: len(node.parents) for commit_hash, node in nodes.items()}
     children = child_index(nodes)
@@ -25,13 +30,14 @@ def parent_first(nodes):
     return result
 
 
-def neighbors(nodes, children, commit_hash):
+def neighbors(nodes: Mapping[str, Commit], children: Mapping[str, list[str]],
+              commit_hash: str) -> Iterator[str]:
     """PATH에서 부모와 자식 연결을 모두 탐색 가능한 이웃으로 해석한다."""
     yield from nodes[commit_hash].parents
     yield from children[commit_hash]
 
 
-def shortest_path(nodes, start: str, end: str) -> str | None:
+def shortest_path(nodes: Mapping[str, Commit], start: str, end: str) -> str | None:
     """간선 수가 최소인 경로 중 화살표 연결 문자열의 사전순 최소값을 반환한다.
 
     연결되지 않으면 None이다. 커밋 ID에는 화살표 구분자가 없어야 한다.
@@ -69,7 +75,7 @@ def shortest_path(nodes, start: str, end: str) -> str | None:
     return '->'.join(path)
 
 
-def ancestors(nodes, start: str) -> list[str]:
+def ancestors(nodes: Mapping[str, Commit], start: str) -> list[str]:
     """부모 링크만 스택으로 탐색하며 시작 노드와 중복 조상은 제외한다."""
     seen = {start}
     stack = [start]

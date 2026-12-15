@@ -2,7 +2,7 @@
 
 파일이 언제 어떻게 바뀌었는지 기록하는 작은 프로그램 만들기 — 커밋 그래프, 탐색, 역색인과 정렬 알고리즘으로 버전 관리 원리를 학습한다.
 
-> 필수 Mini Git CLI 구현 완료. Ubuntu의 Python 3.10.22와 3.12.3에서 저장소 코드와 CLI를 검증했다. [실행 및 평가 근거](docs/progress.md#mission-next-20261212-02)
+> 필수 Mini Git CLI 구현 완료. KP01~KP10 구조 개선 병합 후 Python 3.10.22·3.12.16 원격 자동 시험 25/25씩 통과. 후속 품질 개선의 시험·커버리지·성능은 [최신 검증 기록](docs/evidence/quality-followup.md), 이전 병합 결과는 [구조 개선 검증](docs/evidence/kp-verification.md)에서 확인한다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -218,13 +218,13 @@ QUIT
 위 예제의 `PATH c000002 c000003`은 `Path: c000002->c000001->c000003`을 출력한다. [CLI 시연 절차와 실제 로그](docs/presentation/demo.md)
 
 ## 15. 기능 시험 및 검증
-[최신 구조 변경의 시험 결과 및 제한](docs/evidence/kp-verification.md) · [시험 지도](tests/README.md)
+[후속 품질 검증](docs/evidence/quality-followup.md) · [구조 개선 최종 원격 검증](docs/evidence/kp-verification.md#kp01kp10-최종-원격-검증-및-병합-기록) · [시험 지도](tests/README.md)
 
 ```bash
 python3 -B -m unittest -v
 ```
 
-Python 3.10.22와 3.12.3에서 단위·통합·실제 CLI 프로세스 시험과 금지 API 정적 검사를 통과했다. 사용자 직접 재현은 `NOT_VERIFIED`다. [요구사항·시험 추적표](docs/evaluation/traceability.md)
+이전 Python 3.10.22·3.12.3 실행 검증 및 KP01~KP10 원격 양쪽 버전 검증을 보존한다. 후속 시험은 제품 실행 줄 커버리지도 측정한다. 사용자 직접 재현은 `NOT_VERIFIED`다. [요구사항·시험 추적표](docs/evaluation/traceability.md)
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
@@ -242,7 +242,7 @@ HEAD와 활성 브랜치 불일치, 중복 해시, 사이클, 탐색 방향 혼�
 ## 19. 발표 및 포트폴리오
 발표·질의응답 10분을 제안한다. 실제 커밋 그래프와 최단 경로, 역색인, 직접 정렬의 코드와 관측 결과를 사용한다.
 
-[슬라이드 원고](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md). 학습자 직접 리허설·발표는 `NOT_VERIFIED`다.
+[슬라이드 원고](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md) · [최종 리허설 체크리스트](docs/presentation/final-rehearsal.md). 학습자 직접 리허설·발표는 `NOT_VERIFIED`다.
 
 ## 20. 개발 이력 및 참고 자료
 기존 18장 및 제1장 상세 교안과 공식 원문 보존. 실제 구현·시험·학습자 직접 기여는 별도 검증.
