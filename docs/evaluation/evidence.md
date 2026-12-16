@@ -6,6 +6,26 @@
 
 [최신 구조 개선 검증](../evidence/kp-verification.md)
 
+## 긴급 재평가: 9개 문항 직접 근거 색인 (2026-12-16)
+
+**확인 기준:** main 커밋 [`46a98832c5cb3dfd78099ebfd0566e17e44bf73b`](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/commit/46a98832c5cb3dfd78099ebfd0566e17e44bf73b)의 실제 소스 및 시험 파일을 읽어 대조했다. 아래 줄 단위 링크는 이 커밋에 고정되어 있으므로 추후 다른 코드 변경에도 확인 가능하다.
+
+**실제 자동 시험:** [GitHub Actions 실행 49803721109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/actions/runs/49803721109), 2026-12-16 22:07 KST, 기준 커밋의 push CI. Python 3.10과 3.12 양쪽 작업의 로그에서 각각 `Ran 36 tests`, `OK`, `TOTAL,279,281,99.3%`을 직접 확인했다. 이는 실행 줄 커버리지이며 문서 이해도나 모든 분기 검증 점수가 아니다. 이번 수정은 문서만 변경하고 실제 제품은 변경하지 않는다.
+
+| 공식 ID | 평가 핵심 | 근거 위치 | 분류 |
+|---|---|---|---|
+| [E07](#b5-2-e07) | 커밋·브랜치·HEAD·사용자 책임 | [저장소 상태 L20–48](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L20-L48) | 현재 코드·시험 |
+| [E08](#b5-2-e08) | 해시맵·중복/충돌 방지 | [ID 생성과 조회 L50–60](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L50-L60) | 현재 코드·시험 |
+| [E09](#b5-2-e09) | 역색인 등록 시점 | [커밋 등록 L62–82](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L62-L82), [색인 등록 L7–19](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/search_index.py#L7-L19) | 현재 코드·시험 |
+| [E10](#b5-2-e10) | 그래프 탐색 재사용 | [공통 자식 색인 L6–30](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L6-L30), [호출 L83–96](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L96) | 현재 코드·시험 |
+| [E11](#b5-2-e11) | 문서 문자열·주석 기준 | [설계 조건 L62–82](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L62-L82), [정렬 설명 L6–25](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/sorting.py#L6-L25) | 현재 소스 수동 검토 |
+| [E17](#b5-2-e17) | 10배 증가 병목 | [기존 실제 성능](../evidence/final-preparation.md#분기합류-성능) | 현재 코드·기존 실측·개선안 |
+| [E18](#b5-2-e18) | 부모 방향 PATH | [현재 이웃/BFS L33–75](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L33-L75) | 현재 코드·시험 + 변경 설계 |
+| [E19](#b5-2-e19) | 작성자 정렬과 부모 선후 | [충돌 시험 L95–109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L95-L109), [현재 LOG L83–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L87) | 현재 코드·시험 + 변경 설계 |
+| [E20](#b5-2-e20) | 카운터/난수의 재현성 | [현재 ID L50–60](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L50-L60), [ID 시험 L48–68](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L48-L68) | 현재 코드·시험 + 변경 설계 |
+
+**상태:** 9개 문항의 근거 연결 및 설명 자료 보완. E18~E20은 조건 변경 질문이므로 현재 동작의 검증 근거와 미래 설계(REFERENCE)를 분리한다. 학습자의 직접 설명·재현 및 공식 채점은 NOT_VERIFIED이며 평가 AI 통과를 보장하지 않는다.
+
 ## B5-2-E01
 
 **공식 질의:** `INIT <user_name>` 실행 후 `main` 브랜치/HEAD/현재 사용자 설정이 정상적으로 초기화되어 있는가?
@@ -62,6 +82,26 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
+### 직접 확인한 코드 근거 (2026-12-16)
+
+- [Commit L9–17](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L9-L17): 고정 데이터 클래스(frozen dataclass)로 ID·메시지·작성자·시각·부모 ID 튜플을 한 객체에 보관한다.
+- [Repository.reset 및 읽기 전용 속성 L20–48](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L20-L48): `_commits: dict[str, Commit]`는 ID → 실제 커밋, `_branches: dict[str, str | None]`는 브랜치 이름 → 끝 커밋 ID, `_head: str`는 현재 브랜치 이름, `author: str`는 현재 사용자이다. `_index`는 검색을 담당하는 별도 객체이다. 모든 상태를 하나의 Repository에서 관리하되 필드별 책임을 분리했다. 커밋/브랜치 사전은 MappingProxyType을 통해 읽기 전용으로 제공한다.
+- [branch/switch/commit L84–101](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L84-L101): BRANCH는 끝 ID만 복사, SWITCH는 HEAD 이름만 변경, COMMIT은 현재 브랜치의 끝만 새 ID로 변경한다. HEAD 자체에 커밋 객체가 저장되지 않는다.
+
+공통 분기 실습의 예시 상태(설명용):
+
+```text
+_commits  = {c000001: Commit(...), c000002: Commit(...), c000003: Commit(...)}
+_branches = {main: c000003, feature: c000002}
+_head     = main
+author    = Alice
+HEAD -> main -> c000003 -> _commits[c000003]
+```
+
+**시험 근거:** [초기화·브랜치별 갱신 단위 시험 L10–35](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L10-L35), [읽기 전용 상태 및 정상 전환 시험 L33–64](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/integration/contract_cases.py#L33-L64). 현재 기준 커밋의 원격 통합 시험 36개 중 포함되어 모두 통과했다.
+
+**30초 답변:** 실제 커밋과 브랜치 끝 위치를 서로 다른 사전으로 분리했습니다. HEAD는 선택된 브랜치 이름, author는 작성자입니다. 브랜치를 변경해도 커밋 데이터를 복사하지 않으며 현재 브랜치만 갱신할 수 있습니다.
+
 ## B5-2-E08
 
 **공식 질의:** 커밋 hash로 빠르게 조회하기 위해 어떤 키-값 구조를 사용했고, 중복/충돌을 어떻게 방지했는지 설명할 수 있는가?
@@ -69,6 +109,17 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 충돌 후보 건너뛰기, 조회 및 초기화 후 ID 유지. 로컬 PASS.
 
 코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+
+### 직접 확인한 코드 근거 (2026-12-16)
+
+- [reset L27–34](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L27-L34): ID를 키로 갖는 파이썬 사전(dict) 초기화.
+- [_next_hash/get L50–60](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L50-L60): 카운터를 증가시켜 `c000001` 형식의 후보를 만들고 기존 키가 아니면 반환한다. 조회는 `self._commits[commit_hash]`로 평균 O(1), 최악 O(n)이다. 이는 ID 길이·해시 비용을 일정하다고 보는 평균/최악 분석이다.
+- [add_commit L76–82](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L76-L82): 생성 ID를 실제 사전 키로 사용한다. 재초기화는 이력만 비우고 카운터는 남긴다([초기화 L23–34](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L23-L34)). 따라서 같은 세션의 정상 공개 API 흐름에서 ID를 재사용하지 않는다.
+- 여기의 hash는 암호학적 콘텐츠 해시가 아니라 식별자(ID)다. 동일 ID가 생성되는 문제와 서로 다른 키가 사전 내부 해시값에서 충돌하는 문제를 구별해야 한다. 전자는 후보 중복 검사, 후자는 파이썬 사전의 내부 충돌 처리에 맡긴다.
+
+**시험 근거:** [ID 충돌·재초기화 시험 L48–68](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L48-L68): 카운터를 일부러 0으로 되돌려 기존 c000001과 충돌시킨 뒤 c000002가 발급됨을 확인한다. 새 Repository에서는 동일 ID가 시작될 수 있다는 것도 시험하며, 전역 유일성은 주장하지 않는다.
+
+**30초 답변:** 커밋 ID를 키, 커밋 객체를 값으로 하는 해시맵 역할의 사전을 사용합니다. 카운터를 늘려 ID를 만들고 이미 있으면 다시 발급하므로 기존 커밋을 덮어쓰지 않습니다.
 
 ## B5-2-E09
 
@@ -78,6 +129,18 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 코드 [search_index.py](../../src/mini_git/search_index.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
+### 직접 확인한 코드 근거 (2026-12-16)
+
+- [Repository.add_commit L62–82](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L62-L82): 부모 중복/존재·시간대 검증 → Commit 생성 → `self._index.add(node)` → 저장소에 등록. [commit L96–101](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L96-L101): 이후 활성 브랜치 끝을 변경한다. 잘못된 부모/시간대는 색인 갱신 전에 거절한다.
+- [SearchIndex.add L7–19](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/search_index.py#L7-L19): 작성자 색인 `dict[str, list[str]]`에 정확한 이름으로 ID를 추가한다. 키워드 색인 `dict[str, dict[str, tuple[str, ...]]]`은 소문자로 변환하고 공백으로 분리한 토큰을 set으로 중복 제거한 뒤 단어별로 ID와 원래 토큰 순서를 저장한다.
+- [검색 조회 L21–38](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/search_index.py#L21-L38): 단일 단어는 후보 사전에서 직접 조회, 구문은 가장 작은 후보 집합부터 교집합과 토큰 순서를 확인한다. [Repository 검색 L103–109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L103-L109): 해당 ID만 실제 Commit으로 바꾼다.
+
+예를 들어 Alice의 메시지 `Login login feature`가 c000001이면 작성자 Alice → [c000001], keyword login → {c000001: ('login','login','feature')}, feature → 같은 ID와 토큰 튜플이다. 같은 단어가 두 번 나와도 해당 ID는 한 번만 검색된다.
+
+**시험 근거:** [실패 시 그래프·색인 보호 L37–46](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L37-L46), [단어·작성자·구문 검색 L70–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L70-L87), [잘못된 시간대 보호 L24–31](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/integration/contract_cases.py#L24-L31). 이는 입력 검증 실패에 대한 근거이며, 모든 예외 상황의 원자적 트랜잭션까지 보장한다는 뜻은 아니다.
+
+**30초 답변:** 커밋을 추가할 때 유효성을 확인한 뒤 저장소 등록 직전에 두 역색인을 즉시 갱신합니다. 검색 시 전체 커밋을 읽지 않고 작성자·단어로 후보 ID를 바로 찾습니다.
+
 ## B5-2-E10
 
 **공식 질의:** `LOG`, `PATH`, `ANCESTORS`에서 사용하는 그래프 탐색 로직을 어떻게 재사용 가능하게 구성했는지 설명할 수 있는가?
@@ -86,13 +149,42 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
+### 직접 확인한 코드 근거 (2026-12-16)
+
+- [CLI 호출 L83–96](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L96): 기본 LOG → parent_first, PATH → shortest_path, ANCESTORS → ancestors를 호출한다. 옵션 LOG는 별도 merge_sort를 사용한다.
+- [child_index L6–13](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L6-L13): 공통 커밋 사전에서 부모→자식 목록(역방향 색인)을 만든다. [parent_first L15–30](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L15-L30)와 [shortest_path L40–75](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L40-L75)가 이 함수를 재사용한다.
+- [neighbors L33–37](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L33-L37): PATH에서 부모·자식 양쪽 이동을 공통 이웃 함수로 뽑아 거리 계산과 최단 경로 복원 양쪽에서 사용한다.
+- [ancestors L78–89](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L78-L89): 조상은 부모 참조만 읽고 스택·방문 집합으로 탐색한다. 세 함수는 같은 읽기 전용 `Mapping[str, Commit]`을 입력받지만, 서로 다른 알고리즘을 하나의 함수로 억지로 통합하지 않는다.
+
+**시험 근거:** [부모 우선·최단 경로 L20–41](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L20-L41), [조상 중복 방지 L82–86](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L82-L86), [CLI 통합 실행 L16–28](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/e2e/process_cases.py#L16-L28). 실제 단위 시험과 CLI 통합 시험으로 각각의 결과를 확인했다.
+
+**30초 답변:** 저장소와 CLI에서 그래프 알고리즘을 분리했습니다. LOG와 PATH는 같은 child_index를 사용하고 PATH 내부는 neighbors를 재사용합니다. ANCESTORS는 같은 커밋 사전의 부모 정보만 사용하므로 각 탐색 목적을 분리하면서 코드 중복을 줄였습니다.
+
 ## B5-2-E11
 
 **공식 질의:** 주요 함수/클래스에 docstring/주석을 어떤 기준으로 작성했는지 설명할 수 있는가?
 
 문서 문자열과 실행 안내를 수동 검토했다. Python 3.10.22·3.12.3에서 저장소 진입점과 금지 API 소스 검사 PASS.
 
-코드 [main.py](../../src/mini_git/cli.py) · [시험 지도](../../tests/README.md) · [버전별 실행 근거](../progress.md#단계-07-후속-실제-시험)
+코드 [cli.py](../../src/mini_git/cli.py) · [시험 지도](../../tests/README.md) · [버전별 실행 근거](../progress.md#단계-07-후속-실제-시험)
+
+### 직접 확인한 코드 근거 (2026-12-16)
+
+문서 문자열(Docstring)은 클래스/함수의 목적·입력/반환·오류·조건처럼 호출자가 알아야 할 약속을 설명하고, 주석(Comment)은 코드만으로 이유가 명확하지 않은 설계 선택과 예외 상황을 설명한다.
+
+| 작성 기준 | 실제 소스 근거 |
+|---|---|
+| 클래스의 책임과 불변성 | [Commit/Repository L9–21](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L9-L21) |
+| 입력 검증 및 갱신 조건 | [add_commit L62–82](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L62-L82) |
+| 조회 결과와 오류 | [_next_hash/get L50–60](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L50-L60) |
+| 최단 경로 동률·반환 조건 | [shortest_path L40–75](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L40-L75) |
+| 정렬 안정성·복잡도·원본 비변경 | [merge_sort L6–25](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/sorting.py#L6-L25) |
+| 색인에서 작은 후보부터 처리하는 이유 | [keyword_ids L25–38](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/search_index.py#L25-L38) |
+| CLI 입력 검증 및 기본/옵션 LOG 구분 이유 | [execute L32–36](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L32-L36), [LOG 분기 주석 L83–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L87) |
+
+**검증 구분:** 위 문서 문자열·설명 주석을 현재 코드에서 직접 읽어 확인했다. [소스 제약 시험 L6–25](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/source_cases.py#L6-L25)은 허용된 import와 표준 정렬 API 금지, Python 3.10 문법을 검사한다. 문서 문자열 내용 자체를 자동 채점하는 시험은 아니다. 별도 수동 검토가 문서화 기준의 실제 근거이다.
+
+**30초 답변:** 클래스와 핵심 함수에는 무엇을 책임지고 어떤 값을 반환하며 무엇을 검증하는지 문서 문자열로 적었습니다. 주석에는 동률 처리, 검증 후 저장, 탐색 방향처럼 그 코드를 왜 그렇게 작성했는지 설명했습니다.
 
 ## B5-2-E12
 
@@ -142,6 +234,32 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 
 코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
+### 직접 확인한 코드 및 실제 측정 근거 (2026-12-16)
+
+V는 커밋 개수, E는 부모-자식 연결 수, k는 검색 결과 개수이다. ID·토큰 길이가 일정하다고 가정한 분석이며 문자열·출력 비용은 별도로 고려한다.
+
+| 병목 예상 위치 | 실제 처리와 비용 | 개선 방향(제안, 미구현) |
+|---|---|---|
+| [child_index/parent_first L6–30](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L6-L30) | 매 호출 자식 목록 재생성, 위상 정렬 O(V+E) | 자식 색인 증분 유지, 부분 조회 허용 시 페이지 출력 |
+| [shortest_path L40–75](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L40-L75) | 자식 색인 재구축 + 너비 우선 탐색(BFS) O(V+E) | 자식 색인 재사용, 반복 경로 캐시·무효화 |
+| [ancestors L78–89](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L78-L89) | 부모 방향 접근 범위 O(Vr+Er), 최악 O(V+E) | 동일 상태의 반복 요청만 캐시 |
+| [옵션 LOG L83–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L87), [merge_sort L6–27](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/sorting.py#L6-L27) | 전체 병합 정렬 평균/최악 O(V log V) | 새 커밋·초기화 시 정렬 캐시 갱신; 제한 조회라면 별도 정렬 색인 |
+| [keyword_ids L25–38](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/search_index.py#L25-L38) | 단일 단어 평균 O(1+k), 여러 단어는 후보 비교 비용 추가 | 흔한 키워드·구문 후보 크기 측정 및 처리 개선 |
+
+**기존 실제 측정 기록:** [분기·합류 그래프](../evidence/final-preparation.md#분기합류-성능)에서 제품 API로 다이아몬드 반복 그래프를 구성하고, 예열 후 7회 중앙값(ms)을 측정했다. 그래프 구축 및 터미널 출력 비용은 제외했다.
+
+| 커밋 | 간선 | LOG (ms) | PATH (ms) | ANCESTORS (ms) |
+|---:|---:|---:|---:|---:|
+| 100 | 132 | 0.031446 | 0.102061 | 0.011897 |
+| 1,000 | 1,332 | 0.356176 | 1.082399 | 0.118305 |
+| 10,000 | 13,332 | 4.113114 | 12.157955 | 1.488588 |
+
+1,000→10,000에서 약 11.5배/11.2배/12.6배 증가했다. 선형 그래프 [기존 100→1,000 실측](../progress.md#검색-및-10배-입력-실측)에서는 날짜 정렬 LOG 0.260→2.834ms, 전체 순회 0.012→0.123ms였지만 한 건의 역색인 조회는 표시 정밀도에서 0.001ms로 같았다. 특정 환경·데이터 형태의 이전 실제 시험이며 이번 문서 수정에서 시간과 메모리를 새로 측정하지 않았다.
+
+**재현:** 저장소 루트에서 `python3 -B scripts/benchmark_branches.py` 실행. [그래프 구성·정확성·측정 코드 L13–70](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/scripts/benchmark_branches.py#L13-L70). 결과를 단순 합산하거나 모든 운영 환경에 일반화하지 않는다. 확장 시 저장소 크기·반복 요청·결과 출력량도 따로 측정해야 한다.
+
+**30초 답변:** 커밋이 10배 늘면 그래프 전체 탐색과 전체 정렬의 시간이 증가합니다. 기존 시험에서 이를 확인했고, 반복 자식 색인 구축을 줄이고 캐시를 적용하며 필요한 범위의 출력만 허용하는 방향으로 개선할 수 있습니다.
+
 ## B5-2-E18
 
 **공식 질의:** `PATH`의 간선 정의를 “부모 방향만 허용”으로 바꾸면 결과가 어떻게 달라지고, 구현은 무엇을 바꿔야 하는지 설명할 수 있는가?
@@ -149,6 +267,32 @@ main, HEAD, 작성자와 첫 커밋의 빈 부모 튜플. 로컬 PASS.
 형제 커밋 PATH와 부모만 따라가는 ANCESTORS 출력으로 방향 변경 설명. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
 코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+
+### 직접 확인한 현재 코드와 변경 조건의 설계 근거 (2026-12-16)
+
+현재 [neighbors L33–37](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L33-L37)는 부모와 자식을 모두 반환한다. [shortest_path L40–75](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L40-L75)는 도착점에서 양방향 BFS로 거리를 계산하고 출발점에서 거리가 줄어드는 이웃을 선택한다. [ancestors L78–89](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L78-L89)는 부모 방향만 허용하는 현재 실제 비교 사례이다.
+
+```text
+B -> A <- C   (자식 B,C가 공통 부모 A를 참조)
+```
+
+| 요청 | 현재 양방향 PATH | 부모 방향만 허용하는 경우(기대값) |
+|---|---|---|
+| B → C | B→A→C | No path |
+| B → A | B→A | B→A |
+| A → B | A→B | No path |
+| A → A | A | A |
+
+**구현 변경 전략:** 기존 방향을 바꾸는 확장 요구사항의 설계다.
+
+1. 도착점 기반 거리 계산을 유지하면, 허용 간선이 자식→부모인 그래프에서 역방향 BFS는 도착점부터 자식만 탐색한다(`children[current]`).
+2. 경로 복원은 출발점부터 `nodes[current].parents` 중 거리 값이 1 감소하는 후보만 선택한다. 최단 경로 동률은 기존 화살표 포함 문자열 사전순 비교 규칙을 유지한다.
+3. 출발점과 도착점 유효성, 동일 노드, 연결 없음, 다중 부모·동률을 검증한다. 또는 출발점 BFS와 부모 전용 경로 복원으로 재설계할 수 있다.
+4. 단순히 `neighbors()`의 자식 반환 한 줄만 지우면 역방향 BFS가 잘못되므로 금지한다.
+
+**현재 시험 근거:** [양방향·동률·단절 L35–51](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L35-L51), [부모 전용 ANCESTORS L82–86](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L82-L86), [CLI 예제 L16–28](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/e2e/process_cases.py#L16-L28). 위 표의 변경 조건은 설계상 기대값이며 제품 CLI의 새로운 실행 결과가 아니다. 원래 미션은 무방향 PATH를 요구하므로 변경하지 않았다([원문](../mission.md#457-path-commit1-commit2)).
+
+**30초 답변:** 부모 방향만 허용하면 공통 조상에서 형제나 자식으로 내려갈 수 없어 형제 간 경로가 사라집니다. 현재 역방향 BFS는 자식 링크로, 경로 복원은 부모 링크로 나눠 변경하겠습니다.
 
 ## B5-2-E19
 
@@ -158,6 +302,33 @@ Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정�
 
 코드 [graph.py](../../src/mini_git/graph.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
 
+### 직접 확인한 현재 코드와 변경 조건의 설계 근거 (2026-12-16)
+
+현재 [SORT_KEYS L13–16](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L13-L16)와 [LOG 분기 L83–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L87)에 따라 옵션 LOG는 작성자 이름 기준 병합 정렬, 기본 LOG는 [parent_first L15–30](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L15-L30) 위상 정렬이다. [merge_sort L6–27](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/sorting.py#L6-L27)는 같은 작성자일 때 등록 순서 유지(안정 정렬)하지만 다른 작성자 간 부모 선후는 보장하지 않는다.
+
+**실제 시험:** [작성자와 부모 순서 충돌 검증 L95–109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L95-L109). Zara 부모, Alice 자식, 별도 Alice 커밋을 구성하여 기본 LOG와 작성자·날짜 정렬의 요구사항이 다름을 검증한다.
+
+**강화 조건의 전략(미구현):** 우선순위 위상 정렬(Priority Topological Sort). 아래 Bob 독립 노드는 별도의 설명용 가상 사례다.
+
+```text
+Zara 부모 P -> Alice 자식 C  (부모가 먼저 출력되어야 함)
+Bob 독립 노드 B
+초기 후보: B(Bob), P(Zara) -> B 출력
+다음 후보: P(Zara) -> P 출력, C 후보 등록
+다음 후보: C(Alice) -> C 출력
+예상 순서: B, P, C
+```
+
+- 칸(Kahn)의 알고리즘에서 출력되지 않은 부모 수가 0인 커밋만 후보로 둔다.
+- 후보 중 (작성자 이름, 등록 순번)이 작은 것을 선택하고 그 자식의 남은 부모 수를 감소시킨다.
+- 최소 힙(Min Heap, 가장 작은 우선순위를 빠르게 꺼내는 구조)을 직접 구현하면 O(E+V log V), 추가 공간 O(V+E)로 처리할 수 있다. 후보를 선형 탐색하는 단순 구현은 최악 O(E+V²)이다.
+- 모든 간선의 부모 선행, 전체 노드 한 번 출력, 같은 작성자 동률, 다중 부모, 순환 오류를 확인해야 한다.
+- 부모 Zara와 자식 Alice처럼 전체 작성자 오름차순과 선후가 충돌하면 둘을 동시에 만족할 수 없다. 부모 우선이 절대 조건이고, 그 안에서 현재 가능한 후보의 작성자를 우선한다.
+
+새 강화 조건은 현재 제품에 적용하지 않았다. 표준 정렬 API 금지와 현재 LOG 동작은 유지한다.
+
+**30초 답변:** 기본 위상 정렬에서 부모가 모두 출력된 커밋만 후보로 삼고, 그중 작성자 이름이 가장 앞서는 것을 출력하겠습니다. 부모 우선 조건을 먼저 지키면서 가능한 이름순을 얻는 방식입니다.
+
 ## B5-2-E20
 
 **공식 질의:** 해시 생성 방식을 카운터 기반 ↔ 난수 기반으로 바꿀 때 테스트/재현성/디버깅에 미치는 영향을 설명할 수 있는가?
@@ -165,3 +336,20 @@ Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정�
 기존 카운터 재현성과 충돌 검사를 근거로 난수 생성 시 시험 전략 설명. 현재 기능 PASS. 변경 조건의 설명은 REFERENCE.
 
 코드 [repository.py](../../src/mini_git/repository.py) · [시험 지도](../../tests/README.md) · [실행 근거](../progress.md#단계-08-평가-id별-근거)
+
+### 직접 확인한 현재 코드와 변경 조건의 설계 근거 (2026-12-16)
+
+[카운터와 초기화 L23–34](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L23-L34) 및 [ID 생성 및 조회 L50–60](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/repository.py#L50-L60)에서 카운터 증가, 문자열 포맷, 기존 키 중복 검사 후 반환을 확인했다. [충돌 및 재초기화 시험 L48–68](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/repository_cases.py#L48-L68)은 새 Repository에서 첫 ID 재현, 중복 후보 건너뛰기, 한 세션에서 INIT 후 ID 이어지기를 확인한다.
+
+| 관점 | 카운터 기반(현재) | 난수 기반(가정) |
+|---|---|---|
+| 동일한 새 세션 | 같은 생성 순서에서 같은 ID | 별도 제어 없으면 다른 ID |
+| 테스트 | 고정 ID 또는 반환 ID 검증 | 반환 ID 사용, 결정적 생성기 주입 |
+| 재현·디버깅 | 생성 순서를 ID로 쉽게 추정 | ID와 부모 관계·입력 기록 필요 |
+| 충돌 | 카운터+기존 키 검사 | 생성 후 기존/이미 발급한 ID 확인 및 재시도 |
+| 보장 범위 | 현재 세션, 암호학적 해시 아님 | 충분한 ID 공간이 있어도 충돌 가능성을 검사해야 함 |
+
+**난수 방식 설계(미구현):** 실제 운영에서는 충분히 큰 난수 공간의 식별자 후보를 만들고 세션 전체 발급 ID 집합에 없으면 사용한다. 같은 세션에서 INIT이 이력을 비워도 발급 집합은 유지한다. 최대 재시도 횟수를 두고 실패를 명시한다. 시험에서는 예를 들어 A, A, B를 반환하는 가짜 생성기를 주입하여 첫 A 발급, 두 번째 A 충돌, B 발급을 확인한다. 실제 PATH/ANCESTORS 입력은 고정 ID 대신 실제 생성된 ID를 사용한다. 생성기 주입 및 난수 방식 자체는 제안으로, 현재 실행 근거로 표기하지 않는다. 날짜도 고정해야 전체 커밋 메타데이터를 재현할 수 있다.
+
+**30초 답변:** 카운터는 같은 새 세션과 동일한 생성 순서에서 ID가 재현되어 테스트와 디버깅이 쉽습니다. 난수를 쓰면 충돌 재시도와 세션 전체 중복 방지가 필요하며, 시험에서는 결정적 생성기를 주입하거나 실제 반환 ID를 사용해야 합니다.
+
