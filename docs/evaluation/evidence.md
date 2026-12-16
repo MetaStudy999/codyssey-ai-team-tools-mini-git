@@ -306,9 +306,9 @@ Zara 부모와 Alice 자식의 순서 충돌 예제로 우선순위 위상 정�
 
 현재 [SORT_KEYS L13–16](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L13-L16)와 [LOG 분기 L83–87](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/cli.py#L83-L87)에 따라 옵션 LOG는 작성자 이름 기준 병합 정렬, 기본 LOG는 [parent_first L15–30](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/graph.py#L15-L30) 위상 정렬이다. [merge_sort L6–27](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/src/mini_git/sorting.py#L6-L27)는 같은 작성자일 때 등록 순서 유지(안정 정렬)하지만 다른 작성자 간 부모 선후는 보장하지 않는다.
 
-**실제 시험:** [작성자와 부모 순서 충돌 검증 L95–109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L95-L109). Zara 부모, Alice 자식, 별도 Bob 커밋을 구성하여 기본 LOG와 작성자·날짜 정렬의 요구사항이 다름을 검증한다.
+**실제 시험:** [작성자와 부모 순서 충돌 검증 L95–109](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-git/blob/46a98832c5cb3dfd78099ebfd0566e17e44bf73b/tests/unit/algorithm_cases.py#L95-L109). Zara 부모, Alice 자식, 별도 Alice 커밋을 구성하여 기본 LOG와 작성자·날짜 정렬의 요구사항이 다름을 검증한다.
 
-**강화 조건의 전략(미구현):** 우선순위 위상 정렬(Priority Topological Sort).
+**강화 조건의 전략(미구현):** 우선순위 위상 정렬(Priority Topological Sort). 아래 Bob 독립 노드는 별도의 설명용 가상 사례다.
 
 ```text
 Zara 부모 P -> Alice 자식 C  (부모가 먼저 출력되어야 함)
