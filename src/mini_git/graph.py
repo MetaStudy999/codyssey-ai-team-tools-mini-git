@@ -13,7 +13,15 @@ def child_index(nodes: Mapping[str, Commit]) -> dict[str, list[str]]:
 
 
 def parent_first(nodes: Mapping[str, Commit]) -> list[Commit]:
-    """칸(Kahn)의 위상 정렬: 모든 부모가 출력된 커밋만 출력한다."""
+    """칸(Kahn)의 위상 정렬: 모든 부모가 출력된 커밋만 출력한다.
+
+    DAG가 필요한 이유: A와 B가 서로 부모인 사이클이라면 각각 먼저
+    출력되어야 하므로 선후 순서를 정할 수 없다. 남은 부모 수가 0인
+    후보가 없게 되어 출력 개수 불일치로 cycle detected 오류를 낸다.
+    현재 매 호출에 자식 색인을 다시 만들며 시간·공간은 O(V+E)이다.
+    대규모 입력에는 증분 자식 색인이나 버전별 캐시를 검토할 수 있지만
+    전체 탐색·출력 비용과 현재 제품 구현은 그대로 유지한다.
+    """
     remaining = {commit_hash: len(node.parents) for commit_hash, node in nodes.items()}
     children = child_index(nodes)
     queue = [commit_hash for commit_hash, count in remaining.items() if count == 0]
