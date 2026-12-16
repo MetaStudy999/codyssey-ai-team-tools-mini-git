@@ -8,7 +8,12 @@ from .search_index import SearchIndex
 
 @dataclass(frozen=True)
 class Commit:
-    """변경 불가능한 커밋 정보: 부모 커밋 ID는 0개 이상이다."""
+    """변경 불가능한 커밋 정보: 부모 커밋 ID는 0개 이상이다.
+
+    frozen dataclass와 부모 ID 튜플로 생성 이력·부모 관계를 보호한다.
+    일반 저장소 API에서는 새 커밋만 추가하고 브랜치 끝 참조를 이동한다.
+    메모리 초기화(INIT) 또는 암호학적 변조 방지까지 뜻하지 않는다.
+    """
 
     hash: str
     message: str
@@ -25,7 +30,11 @@ class Repository:
         self.reset(author)
 
     def reset(self, author: str) -> None:
-        """이력을 초기화한다. 세션의 ID 카운터는 그대로 유지한다."""
+        """이력을 초기화한다. 세션의 ID 카운터는 그대로 유지한다.
+
+        같은 세션의 INIT 후에도 기존 발급 순번을 재사용하지 않는다.
+        새 세션에서 같은 생성 순서라면 동일 ID를 재현할 수 있다.
+        """
         self._commits: dict[str, Commit] = {}
         self._branches: dict[str, str | None] = {'main': None}
         self._head = 'main'
@@ -48,7 +57,16 @@ class Repository:
         return self._head
 
     def _next_hash(self) -> str:
-        """세션 내 사용하지 않은 순번 기반 ID를 생성한다(암호학적 해시 아님)."""
+        """세션 내 사용하지 않은 순번 기반 ID를 생성한다(암호학적 해시 아님).
+
+        카운터 기반은 동일한 새 세션·생성 순서에서 ID 재현이 가능하여
+        고정 기대값 시험과 디버깅이 쉽다. 난수 기반은 보통 ID가 달라
+        실제 반환 ID로 검증하거나 시험에 고정 시드·결정적 생성기를
+        주입해야 한다. 난수 기반이라면 세션 전체 발급 ID의 중복 검사와
+        제한된 재시도 정책, 충돌 시험이 필요하다(INIT 후에도 발급 기록 유지).
+        현재는 난수 방식을 구현하지 않으며 전체 메타데이터 재현에는
+        시각 등 입력값도 고정해야 한다.
+        """
         while True:
             self._counter += 1
             candidate = f'c{self._counter:06d}'
@@ -64,6 +82,9 @@ class Repository:
         """기존 부모를 참조하는 커밋을 생성하고 검색 색인에 등록한다.
 
         부모 중복·존재 여부와 시간대 정보를 검증한 후에만 저장한다.
+        기존 커밋만 부모로 허용하며 이미 등록한 부모 관계를 수정하지 않아
+        방향성 비순환 그래프(DAG)가 된다. 자식에서 부모로 따라갈 때
+        생성 순서가 항상 이전으로 줄어들어 사이클이 불가능하다.
         """
         parent_ids = tuple(parents)
         if len(set(parent_ids)) != len(parent_ids):
