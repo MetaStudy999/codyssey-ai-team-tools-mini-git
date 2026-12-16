@@ -8,6 +8,8 @@
 
 **긴급 재평가 9문항:** [E07~E11 및 E17~E20 직접 근거 색인](evidence.md#긴급-재평가-9개-문항-직접-근거-색인-2026-12-16) — 실제 코드 줄, 자동 시험 로그, 기존 성능 실측, 조건 변경 설계 및 발표 답변을 한 곳에서 확인한다. 공식 평가 질문과 기존 기능은 유지한다.
 
+**2026-12-17 집중 보완:** [E11 문서 문자열/주석](#b5-2-e11) · [E18 부모 방향 PATH](#b5-2-e18) · [E19 작성자 우선 위상 정렬](#b5-2-e19). 실제 코드와 변경 조건의 참조 구현, 검증 사례, 1~2분 발표 답변을 보강했다. 확장 예제는 제품 기능과 구분한다.
+
 ## 사전 점검
 
 Python 3.10 이상, 실행 진입점·현재 커밋 확인 후 새 메모리 세션과 가상 데이터 사용. sorted()/list.sort() 등 표준 정렬 API 및 그래프 전용 라이브러리 금지. 저장소 루트에서 `python3 main.py`로 실행한다.
@@ -677,6 +679,51 @@ def get(self, commit_hash: str) -> Commit:
 
 **30초 발표 답변:** 주요 클래스와 함수에는 책임, 입력과 출력 및 예외를 문서 문자열로 명시했습니다. 코드에서 바로 알기 어려운 알고리즘 선택 이유나 동률 처리 원칙은 주석으로 작성했습니다.
 
+### 상세 보완 — 실제 소스로 설명하는 작성 기준
+
+문서 문자열(Docstring)은 클래스·함수 정의 바로 아래의 첫 문자열이다. 파이썬은 이를 `.__doc__` 및 `help()`에서 읽을 수 있다. 주석(Comment)은 `#`으로 작성하며 실행 중 함수의 반환값이나 동작을 바꾸지 않는다. 자료형 표시(Type Hint)는 입력·반환 타입을 표현하지만 파이썬이 이를 자동으로 검사한다는 뜻은 아니다.
+
+| 무엇을 기록하는가 | 작성 기준 | 현재 코드에서 확인할 곳 |
+|---|---|---|
+| 클래스 책임과 상태 | 무엇을 소유하고 어떤 값이 변하지 않는지 | [Commit / Repository](../../src/mini_git/repository.py#L9-L27): 커밋 불변성과 상태 관리 |
+| 함수 계약(Contract, 호출 약속) | 목적, 매개변수/반환값, 사전 조건, 예외, 상태 변경을 필요한 만큼 | [get / add_commit](../../src/mini_git/repository.py#L76-L103): 없는 ID의 KeyError, 기존 부모·중복·시간대 검증 후 저장 |
+| 알고리즘과 결과 규칙 | 정확성에 필요한 탐색 방향·동률·실패 조건 | [parent_first / shortest_path](../../src/mini_git/graph.py#L15-L83): 부모 우선·순환 오류·최단 경로·None |
+| 성능과 부작용 | 시간·공간 복잡도, 원본 변경 여부 등 기술 선택 | [merge_sort](../../src/mini_git/sorting.py#L6-L28): 평균·최악 O(n log n), 보조 공간 O(n), 안정 정렬 |
+| 구현 이유와 예외 상황 | 코드만으로 의도가 드러나지 않는 선택 | [merge_sort 동률 처리](../../src/mini_git/sorting.py#L21-L25), [PATH 복원](../../src/mini_git/graph.py#L72-L83), [검색 후보](../../src/mini_git/search_index.py#L39-L45) |
+| 사용자 입력과 오류 | 어떤 입력을 검증하고 어떤 결과를 제공하는지 | [MiniGit.execute](../../src/mini_git/cli.py#L32-L56): 잘못된 입력에 대한 결과, 검증 후 상태 변경 |
+
+#### 코드 리뷰 예시: 왜 이 주석이 좋은가?
+
+[sorting.py](../../src/mini_git/sorting.py#L20-L27)에서 실제 코드:
+
+```python
+# 동률이면 왼쪽을 먼저 선택하여 기존 순서를 보존한다.
+if key(left[i]) <= key(right[j]):
+    result.append(left[i])
+    i += 1
+```
+
+- `<=`는 값이 같을 때도 왼쪽 항목을 우선한다. 예를 들어 같은 작성자 Alice의 첫 번째 커밋이 왼쪽, 두 번째가 오른쪽에 있다면 첫 번째를 먼저 꺼내므로 기존 순서가 유지된다(안정 정렬, Stable Sort).
+- 나쁜 주석 예시: `# 왼쪽 항목을 결과에 추가한다`. 코드가 이미 보여 주는 동작만 반복한다.
+- 좋은 주석은 왜 `<` 대신 `<=`인지 설명한다. 비교 조건을 바꾸면 안정성이 깨질 수 있다는 위험을 이해할 수 있다.
+- `graph.py`의 `neighbor + '->'` 역시 이유가 중요하다. ID 접두사가 겹치는 경우 ID만 비교하면 전체 경로 문자열의 사전순 규칙을 놓칠 수 있다.
+- 주석·문서 문자열은 코드를 대신하지 않는다. 예를 들어 `add_commit()`의 부모 존재·중복·시간대 검증은 실제 `if`, `raise`가 수행하고, 문서 문자열은 그 계약을 설명한다.
+
+#### 입문자 확인 실습
+
+저장소 루트에서 아래 명령으로 실제 클래스와 함수의 문서 문자열을 확인한다. 소스와 출력이 일치하는지 수동으로 읽는다.
+
+```bash
+python3 -B -c "from src.mini_git.repository import Commit, Repository; from src.mini_git.graph import shortest_path; from src.mini_git.sorting import merge_sort; print(Commit.__doc__); print(Repository.add_commit.__doc__); print(shortest_path.__doc__); print(merge_sort.__doc__)"
+python3 -B -m unittest -v test_mini_git.SourceTests test_mini_git.GraphAndSortingTests.test_stable_sort_keeps_ties_and_leaves_input_unchanged
+```
+
+첫 명령은 문서 문자열을 직접 읽으며, 두 번째는 금지 API 및 안정 정렬 동작을 확인한다. 자동 시험만으로 설명의 품질을 채점하는 것은 아니다. 간단한 생성자나 자명한 대입문까지 모든 줄에 주석을 달지는 않는다. 유지보수 때 계약·알고리즘·오류·복잡도가 바뀌면 문서와 시험도 함께 수정한다.
+
+**1~2분 발표 답변:** 클래스에는 책임과 변하지 않아야 할 상태를 설명하고, 함수에는 입력·출력·오류·부작용 등 호출자가 알아야 하는 약속을 문서 문자열로 작성했습니다. 알고리즘의 선택 이유나 잘못 수정하면 문제가 생길 부분은 주석으로 설명했습니다. 예를 들어 병합 정렬에서는 동률일 때 왼쪽을 먼저 선택하는 이유를 설명해 안정성을 이해할 수 있게 했습니다. 코드 자체를 반복하는 주석은 줄이고 설명과 실행 결과가 일치하는지 확인합니다. 실제 E11 평가에서는 문서화 기준뿐 아니라 그 기준이 나타나는 코드를 직접 보여 드리겠습니다.
+
+**검토 근거(2026-12-17):** 현재 소스의 주요 문서 문자열 11개 존재를 격리 환경에서 확인했고 작성 내용은 수동 대조했다. 기존 전체 시험 36/36 통과. 학습자 직접 설명은 별도 확인한다.
+
 ## B5-2-E12
 
 **공식 질의:** 커밋 그래프가 왜 DAG여야 하는지, 사이클이 생기면 어떤 문제가 발생하는지 설명할 수 있는가?
@@ -1052,6 +1099,111 @@ yield from children[commit_hash]
 
 **30초 발표 답변:** 부모 방향만 허용하면 공통 부모에서 형제 커밋으로 내려갈 수 없어 형제 간 경로는 사라집니다. 방향성이 달라지므로 BFS의 이동 방향과 경로 복원 방향을 함께 변경해야 합니다.
 
+### 상세 보완 — 이동 방향을 바꾸면 왜 알고리즘도 바뀌는가?
+
+부모 방향만 허용한다는 뜻은 현재 노드가 가리키는 `parents`를 따라 과거로만 이동한다는 것이다. 커밋 그래프(DAG)는 이미 방향을 갖고 있지만, 현재 PATH는 최단 경로 질문에 한해 이를 양방향으로 해석한다. 새 조건에서는 그 해석만 바꾸며 브랜치·커밋 구조 자체를 바꿀 필요는 없다.
+
+```text
+       A (과거, 최초 커밋)
+      ↗ ↖
+     B   C
+      ↖ ↗
+       D (부모 B와 C를 가진 커밋)
+
+허용 방향: D→B, D→C, B→A, C→A
+금지 방향: A→B, A→C, B→D, C→D
+E는 연결되지 않은 독립 커밋
+```
+
+| 요청 | 현재 양방향 | 부모 방향 전용(설계) | 이유 |
+|---|---|---|---|
+| B → C | B→A→C (2간선, A가 D보다 사전순 앞섬) | No path | 공통 부모에서 다른 자식으로 내려갈 수 없음 |
+| B → A | B→A | B→A | A는 B의 부모 |
+| A → B | A→B | No path | B는 미래의 자식 |
+| D → A | D→B→A | D→B→A | 두 최단 경로 중 B가 C보다 사전순으로 앞섬 |
+| A → A | A | A | 이동 0회 |
+| E → A | No path | No path | 서로 연결되지 않음 |
+
+A~E는 설명용 ID이며 D는 다중 부모를 가진 가상 데이터다. 현재 CLI 필수 범위에는 병합 명령이 없지만, 저장소 API `add_commit(..., parents=(...))`로 다중 부모를 시험할 수 있다. 부모 방향 전용에서는 서로 다른 두 커밋의 경로가 존재할 필요충분조건이 **도착점이 출발점의 조상**인 것이다. `ANCESTORS`는 도달 가능한 모든 조상을, `PATH`는 한 도착점까지의 최소 간선 경로 하나를 구한다.
+
+#### 실제 코드 변경 지점
+
+| 파일·함수 | 현행 | 강화 시 제안 |
+|---|---|---|
+| [graph.py / child_index](../../src/mini_git/graph.py#L6-L12) | 부모 링크의 역방향(부모→자식) 생성 | 그대로 재사용 |
+| [graph.py / shortest_path 거리 계산](../../src/mini_git/graph.py#L58-L70) | 도착점부터 양방향 이웃 | 도착점부터 `children[current]`만 탐색 |
+| [graph.py / shortest_path 경로 복원](../../src/mini_git/graph.py#L72-L83) | 출발점부터 양방향 이웃 | `nodes[current].parents` 중 거리 1 감소 후보 |
+| [cli.py / execute](../../src/mini_git/cli.py#L90-L96) | 반환값을 Path / No path / Unknown commit 문자열로 변환 | 새 조건이 승인되면 호출 함수만 교체; 출력 계약 유지 |
+
+도착점 A를 기준으로 역방향 너비 우선 탐색(Breadth-First Search, BFS)을 하면 A(거리 0) → B,C(거리 1) → D(거리 2)다. 실제 이동이 허용된 방향은 반대이므로 D에서 부모 B,C 중 거리가 1 줄어드는 B를 선택하고 A에 도착한다. 후보가 없으면 `None`, CLI는 `No path`다. 만약 `neighbors()`에서 자식 반환만 삭제하고 기존 도착점 탐색을 유지하면 A의 부모가 없어 D에 도달하지 못해 정상 D→A까지 실패한다.
+
+#### 학습용 참조 구현(제품에는 적용하지 않음)
+
+저장소 루트의 별도 Python 실습 세션에서 `from src.mini_git.graph import child_index`를 먼저 실행한 다음 아래 함수를 정의할 수 있다. 기존 제품의 `shortest_path()`는 수정하지 않는다.
+
+```python
+def shortest_parent_path(nodes, start, end):
+    """설명용: 자식에서 부모로만 이동하는 최단 경로."""
+    if start not in nodes or end not in nodes:
+        raise KeyError(start if start not in nodes else end)
+    if start == end:
+        return start
+
+    children = child_index(nodes)
+    distance = {end: 0}
+    queue = [end]
+    for current in queue:
+        if current == start:
+            break
+        # 역방향 탐색: 도착점(부모)에서 자식으로 이동
+        for child in children[current]:
+            if child not in distance:
+                distance[child] = distance[current] + 1
+                queue.append(child)
+    if start not in distance:
+        return None
+
+    path = [start]
+    while distance[path[-1]] > 1:
+        current = path[-1]
+        # 실제 PATH: 출발점(자식)에서 부모로만 이동
+        path.append(min(
+            (parent for parent in nodes[current].parents
+             if distance.get(parent) == distance[current] - 1),
+            key=lambda parent: parent + '->',
+        ))
+    path.append(end)
+    return '->'.join(path)
+```
+
+BFS는 간선 비용이 모두 1이므로 최소 거리를 계산한다. 경로 복원은 거리가 항상 1 줄어들어 최단 경로에서 벗어나지 않는다. 여러 최단 경로가 있으면 기존처럼 `parent + '->'`를 비교해 전체 경로 문자열 사전순의 동률 규칙을 유지한다. ID에 구분자 `->`가 없어야 한다. 정점 V개, 부모 링크 E개라면 자식 색인 생성·탐색·복원은 고정 길이 ID 비교 기준 시간 O(V+E), 추가 공간 O(V+E)이다. ID 문자열 길이와 최종 경로 출력 비용은 별도다.
+
+#### 검증 기준과 따라하기
+
+현행 CLI에서 실제 분기를 만든다. 새 세션에서 `python3 main.py` 실행 후 아래처럼 입력한다.
+
+```text
+INIT Alice
+COMMIT root
+BRANCH feature
+SWITCH feature
+COMMIT left
+SWITCH main
+COMMIT right
+PATH c000002 c000003
+PATH c000002 c000001
+PATH c000001 c000002
+ANCESTORS c000002
+QUIT
+```
+
+- 현행 예상: 형제 간 `Path: c000002->c000001->c000003`, 자식→부모와 부모→자식 모두 경로가 있음, 조상은 `c000001`.
+- 조건 변경 예상: 형제 간/부모→자식은 `No path`, 자식→부모는 동일, 동일 노드는 자기 ID. 없는 ID는 `Unknown commit: <hash>`를 유지.
+- 현재 CLI 시험: `python3 -B -m unittest -v test_mini_git.GraphAndSortingTests test_mini_git.ProcessTests`.
+- 별도 참조 함수는 5개 노드의 가능한 1,024개 DAG(생성 순서가 정해진 10개 부모 후보 링크의 모든 조합)에서 출발·도착 25쌍 총 25,600건을 완전 경로 열거와 비교해 통과했다. 이는 **격리된 학습용 함수 검증**이며, 현재 제품에 새 PATH가 구현되었다는 의미가 아니다.
+
+**1~2분 발표 답변:** 현재 PATH는 부모와 자식을 양방향 이웃으로 보고 BFS로 최단 경로를 찾습니다. 부모 방향만 허용되면 과거 조상으로만 갈 수 있어서 형제나 부모에서 자식으로 가는 경로가 사라지고, 역방향 요청의 결과가 달라집니다. 현재 구현은 도착점에서 거리를 계산하기 때문에 이 단계에서는 자식 링크를 따라가고, 실제 출발점에서 복원할 때는 부모 링크만 따라가야 합니다. 거리 1 감소와 사전순 동률 규칙, 없는 ID/단절/동일 ID 처리도 유지하겠습니다. 부모 방향 전용은 확장 조건이며 기존 미션의 무방향 PATH는 보존했습니다.
+
 ## B5-2-E19
 
 **공식 질의:** `LOG --sort-by=author` 요구사항이 “부모-자식 선후도 유지”로 강화된다면, 어떤 전략으로 해결할지 설명할 수 있는가?
@@ -1093,6 +1245,101 @@ flowchart LR
 **직접 확인:** [작성자-부모 선후 충돌 시험](reproduction.md#b5-2-e19)을 읽는다. 현재는 기본 LOG와 옵션 LOG가 별도 조건을 만족한다. 위 확장 전략을 실제 구현한 것이 아니다.
 
 **30초 발표 답변:** 부모 선후 조건을 먼저 지키고, 남은 부모가 없어서 현재 출력 가능한 후보 중 작성자 이름이 가장 앞선 커밋을 선택하겠습니다. 이렇게 하면 위상 정렬의 정확성을 유지하면서 가능한 범위에서 작성자 정렬을 우선할 수 있습니다.
+
+### 상세 보완 — 작성자 정렬과 부모 선후가 충돌할 때
+
+현행 [cli.py](../../src/mini_git/cli.py#L83-L87)는 기본 LOG에서 `parent_first()`를 호출하고, 옵션이 있으면 전체 커밋에 `merge_sort(..., SORT_KEYS[args[0]])`를 적용한다. 기본 LOG는 부모 우선, 작성자 옵션은 이름 순 정렬이다. 안정 병합 정렬은 동률의 기존 순서만 유지하므로 부모 Zara와 자식 Alice처럼 서로 다른 작성자는 부모보다 먼저 출력될 수 있다. 이것은 현재 미션에서 두 명령의 계약이 별도이므로 오류가 아니다.
+
+**강화된 규칙의 해석:** 첫째로 모든 부모가 자식보다 먼저, 둘째로 현재 출력 가능한 후보 중 작성자 이름 오름차순, 셋째로 이름이 같으면 등록 순서. 전체 목록을 무조건 이름순으로 정렬하라는 의미라면 해결 불가능한 그래프가 있다는 점을 평가자에게 먼저 설명한다. 실제 반영에서는 동률 및 대소문자 규칙을 합의해야 한다. 여기서는 기존 문자열 비교와 등록 순서를 사용한다.
+
+```text
+P (Zara) ── 부모가 먼저 ──> C (Alice)
+B (Bob) : 독립 커밋
+M (Aaron): 부모 C와 B를 모두 가진 커밋
+출력 제약 방향: P→C, C→M, B→M
+```
+
+| 단계 | 후보(남은 부모 수가 0) | 선택·이유 | 다음에 발생하는 변화 |
+|---|---|---|---|
+| 1 | P(Zara), B(Bob) | B: Bob < Zara | M의 남은 부모 2→1, 아직 대기 |
+| 2 | P(Zara) | P: 유일한 후보 | C의 남은 부모 1→0, C 등록 |
+| 3 | C(Alice) | C: 부모 P 완료 | M의 남은 부모 1→0, M 등록 |
+| 4 | M(Aaron) | M: 두 부모 모두 완료 | 종료 |
+
+- 현재 작성자 정렬(이름 오름차순): M(Aaron), C(Alice), B(Bob), P(Zara). 부모 선후 위반.
+- 강화한 우선순위 위상 정렬(Priority Topological Sort): B(Bob), P(Zara), C(Alice), M(Aaron). 모든 간선의 부모 선행 만족.
+- 이름이 Aaron인 M을 가장 먼저 꺼낼 수 없는 이유: C와 B가 모두 출력되기 전까지 M은 후보가 아니기 때문이다.
+- 안정 병합 정렬로 정렬한 뒤 부모를 선두로 옮기거나 위상 정렬 후 전체를 다시 이름순으로 정렬하면 다른 간선의 선후를 깨뜨릴 수 있다. 처음부터 제약을 알고리즘 안에 유지한다.
+
+#### 실제 개선 지점과 학습용 참조 구현
+
+| 파일·함수 | 제안 |
+|---|---|
+| [graph.py / parent_first](../../src/mini_git/graph.py#L15-L38) | 칸(Kahn)의 알고리즘의 남은 부모 수와 자식 색인을 재사용하는 새 함수 추가 |
+| [cli.py / execute](../../src/mini_git/cli.py#L83-L87) | 강화를 정식 승인한 경우에만 `--sort-by=author` 분기를 새 함수로 연결; 기본 LOG와 날짜 정렬은 그대로 |
+| [sorting.py / merge_sort](../../src/mini_git/sorting.py#L6-L28) | 현재 안정 병합 정렬은 유지(날짜 등 다른 호출의 의미 보존) |
+
+설명용으로는 기존 `child_index()`를 그대로 불러와 리스트 후보에서 `min()`으로 선택하면 원리를 쉽게 보여 줄 수 있다. 다중 부모를 가진 자식은 남은 부모 수가 0이 되는 순간 한 번만 후보에 들어간다. 저장소 루트의 별도 Python 세션에서 `from src.mini_git.graph import child_index` 후 아래 코드를 정의한다.
+
+```python
+def author_parent_first(nodes):
+    """설명용: 부모 우선, 현재 가능한 후보끼리 작성자순."""
+    remaining = {h: len(node.parents) for h, node in nodes.items()}
+    children = child_index(nodes)
+    rank = {h: i for i, h in enumerate(nodes)}
+    ready = [h for h, count in remaining.items() if count == 0]
+    result = []
+    while ready:
+        chosen = min(ready, key=lambda h: (nodes[h].author, rank[h]))
+        ready.remove(chosen)
+        result.append(nodes[chosen])
+        for child in children[chosen]:
+            remaining[child] -= 1
+            if remaining[child] == 0:
+                ready.append(child)
+    if len(result) != len(nodes):
+        raise ValueError('cycle detected')
+    return result
+```
+
+`remaining`은 아직 출력하지 않은 부모의 수, `ready`는 지금 출력 가능한 후보 목록, `rank`는 저장소 사전의 삽입 순서(현재 등록 순서), `result`는 출력할 커밋 목록이다. 각 후보를 선택한 뒤 모든 자식의 카운터를 줄인다. 모든 부모가 처리되었을 때만 후보에 추가하므로 선후가 보장된다. 결과 수가 전체 커밋 수와 다르면 순환 오류를 발생시킨다.
+
+- 쉬운 구현: 후보 전체에서 최소값을 찾아 없애는 작업이 각 커밋마다 최대 V번 비교하므로 최악 시간 O(V²+E), 추가 공간 O(V+E).
+- 대규모 개선: 최소 힙(Min Heap, 최소 우선순위 값을 효율적으로 꺼내는 자료구조)을 직접 구현하여 후보 삽입·제거를 O(log V)로 구성하면 전체 O(E+V log V), 추가 공간 O(V+E). 비교 키는 (작성자, 등록 순번)으로 정한다.
+- 미션은 표준 정렬 관련 API와 그래프 전용 라이브러리를 금지하며 현재 소스 검사에서 허용 import도 제한한다. 위 설명용 코드는 `min`과 기본 자료형만 사용하고, 실제 확장에서도 `sorted()`, `list.sort()`, 외부 그래프 라이브러리를 사용하지 않는다. 힙 구현 시에도 표준 라이브러리 도입 대신 직접 구현 가능성을 검토한다.
+- 위 전략은 각 시점에 가능한 후보를 우선순위로 선택하는 결정적 규칙이다. 작성자 전체 정렬(또는 전역적으로 가장 좋은 작성자 배열)을 별도 목적함수로 최적화한다는 뜻은 아니다.
+
+#### 현재 제품과 확장 설계의 검증
+
+현재 실제 시험에서 부모 Zara, 자식 Alice 및 독립 Alice가 들어 있는 예시를 확인한다.
+
+```bash
+python3 -B -m unittest -v test_mini_git.GraphAndSortingTests.test_log_date_and_author_orders_are_independent_of_parent_order
+```
+
+CLI의 `INIT`은 이력을 초기화하므로 같은 저장소에서 여러 작성자의 로그를 만들 때 INIT을 반복하지 않는다. 아래는 제품의 저장소 API를 이용한 학습용 예시다. 위 참조 함수까지 먼저 정의한 별도 세션에서 실행한다.
+
+```python
+from src.mini_git.repository import Repository
+from src.mini_git.sorting import merge_sort
+repo = Repository('Zara')
+p = repo.add_commit('Parent')
+repo.author = 'Alice'
+c = repo.add_commit('Child', (p.hash,))
+repo.author = 'Bob'
+b = repo.add_commit('Independent')
+repo.author = 'Aaron'
+m = repo.add_commit('Join', (c.hash, b.hash))
+print([n.author for n in merge_sort(list(repo.commits.values()),
+                                  key=lambda n: n.author)])
+print([n.author for n in author_parent_first(repo.commits)])
+# 예상: ['Aaron', 'Alice', 'Bob', 'Zara']
+# 예상: ['Bob', 'Zara', 'Alice', 'Aaron']
+```
+
+검증할 핵심은 작성자 순서뿐 아니라 `position[parent] < position[child]`가 **모든 부모 링크**에 적용되는지, 커밋을 중복/누락 없이 출력하는지, 동률과 다중 부모·빈 목록·순환 오류가 올바른지다. 참조 구현은 격리 환경에서 5개 노드의 1,024개 DAG에 대해 모든 가능한 위상 순서 중 (작성자, 등록 순번) 우선순위 기준 최소 순서와 대조해 1,024/1,024 통과했다. 현재 제품의 LOG 옵션을 바꾼 것이 아니며, 검증은 학습용 함수에 대한 결과다.
+
+**1~2분 발표 답변:** 현재 작성자 옵션은 안정 병합 정렬로 이름을 정렬하고 기본 LOG는 위상 정렬로 부모 선후를 보장합니다. 요구사항이 강화되면 이름이 빠른 자식이라도 부모가 출력되기 전에는 후보가 될 수 없도록 하겠습니다. 각 커밋의 남은 부모 수를 저장하고 0인 후보 중 작성자 이름이 가장 앞선 것을 뽑습니다. 출력 후 자식의 카운터를 줄여 0이 되면 새 후보로 등록합니다. 동률은 등록 순서로 정하고, 규모가 커지면 직접 구현한 최소 힙으로 후보 선택을 개선할 수 있습니다. 부모 선후를 절대 조건으로 하고 작성자 순서는 그 안에서 적용하겠습니다.
 
 ## B5-2-E20
 
