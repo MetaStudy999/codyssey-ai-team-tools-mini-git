@@ -1,3 +1,5 @@
+"""작성자 및 메시지 키워드의 역색인과 구문 검색을 구현한다."""
+
 from typing import TYPE_CHECKING
 
 # 타입 검사(Type Checking)에만 Commit 이름이 필요하다. 실행 중 서로를 import하는
@@ -18,6 +20,7 @@ class SearchIndex:
     """
 
     def __init__(self) -> None:
+        """작성자와 키워드별 빈 색인을 생성한다."""
         # 작성자 -> 커밋 ID 목록. 예: Alice -> [c000001, c000003].
         self._by_author: dict[str, list[str]] = {}
         # 단어 -> {커밋 ID: 전체 메시지 단어 튜플}.
@@ -57,7 +60,20 @@ class SearchIndex:
         # 여러 단어는 모든 단어가 존재하는지(all), 메시지 안에서 같은 순서로
         # 연속해서 등장하는지(any와 슬라이싱)를 확인한다.
         # 예: "add login"은 "add login page"에는 있지만 "login add"에는 없다.
-        return tuple(commit_hash for commit_hash, message in candidates.items()
-                if all(commit_hash in posting for posting in postings)
-                and any(message[i:i + len(words)] == words
-                        for i in range(len(message) - len(words) + 1)))
+        return tuple(
+            commit_hash
+            for commit_hash, message in candidates.items()
+            if all(commit_hash in posting for posting in postings)
+            and _contains_phrase(message, words)
+        )
+
+
+def _contains_phrase(
+    message: tuple[str, ...], words: tuple[str, ...]
+) -> bool:
+    """메시지에 검색 단어들이 같은 순서로 연속 등장하는지 확인한다."""
+    width = len(words)
+    return any(
+        message[i:i + width] == words
+        for i in range(len(message) - width + 1)
+    )
