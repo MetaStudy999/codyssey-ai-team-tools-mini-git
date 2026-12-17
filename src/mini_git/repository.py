@@ -1,3 +1,5 @@
+"""커밋 데이터와 저장소 상태 및 검색 색인의 일관성을 관리한다."""
+
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from types import MappingProxyType
@@ -31,6 +33,7 @@ class Repository:
 
     # 객체가 처음 생성될 때만 카운터를 0으로 설정한다.
     def __init__(self, author: str) -> None:
+        """작성자와 세션 내 ID 카운터를 초기화한다."""
         self._counter = 0
         self.reset(author)
 
@@ -92,8 +95,12 @@ class Repository:
         """ID로 커밋을 조회한다. 없으면 KeyError가 발생한다."""
         return self._commits[commit_hash]
 
-    def add_commit(self, message: str, parents: Iterable[str] = (),
-                   timestamp: datetime | None = None) -> Commit:
+    def add_commit(
+        self,
+        message: str,
+        parents: Iterable[str] = (),
+        timestamp: datetime | None = None,
+    ) -> Commit:
         """기존 부모를 참조하는 커밋을 생성하고 검색 색인에 등록한다.
 
         부모 중복·존재 여부와 시간대 정보를 검증한 후에만 저장한다.
@@ -118,8 +125,10 @@ class Repository:
             raise ValueError('timezone-aware timestamp required')
         # 검증 후 불변 커밋 객체를 생성한다. DAG는 방향성 비순환 그래프로,
         # 각 커밋이 이미 존재하는 부모를 참조하므로 자기 자신으로 돌아올 수 없다.
-        node = Commit(self._next_hash(), message, self.author,
-                      moment.astimezone(timezone.utc), parent_ids)
+        node = Commit(
+            self._next_hash(), message, self.author,
+            moment.astimezone(timezone.utc), parent_ids,
+        )
         # 입력 검증이 끝난 커밋만 색인과 저장소에 등록한다.
         # 메시지/작성자 색인과 커밋 사전을 함께 갱신한다.
         self._index.add(node)
@@ -153,12 +162,15 @@ class Repository:
     def search_keyword(self, query: str) -> list[Commit]:
         """역색인에서 일치하는 커밋 ID를 조회하여 등록 순서대로 반환한다."""
         # 역색인(Inverted Index)에서 ID 목록을 찾은 뒤 실제 커밋 객체를 조회한다.
-        return [self.get(commit_hash) for commit_hash in self._index.keyword_ids(query)]
+        commit_ids = self._index.keyword_ids(query)
+        return [self.get(commit_hash) for commit_hash in commit_ids]
 
     def search_author(self, author: str) -> list[Commit]:
         """작성자 이름과 정확히 일치하는 커밋만 반환한다."""
-        return [self.get(commit_hash) for commit_hash in self._index.author_ids(author)]
+        commit_ids = self._index.author_ids(author)
+        return [self.get(commit_hash) for commit_hash in commit_ids]
 
     # len(repo)를 호출하면 등록된 전체 커밋 수를 반환한다.
     def __len__(self) -> int:
+        """현재 저장소에 등록된 커밋의 개수를 반환한다."""
         return len(self._commits)

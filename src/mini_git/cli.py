@@ -1,3 +1,5 @@
+"""Mini Git 명령 해석, 입력 검증, 결과 출력 및 반복 입력을 담당한다."""
+
 # shlex는 따옴표로 묶인 문자열을 한 인자로 처리하는 표준 도구이다.
 # 예: COMMIT "Add login" -> ["COMMIT", "Add login"]
 import shlex
@@ -27,8 +29,11 @@ AUTHOR_OPTION = '--author='
 def format_log(nodes: Iterable[Commit]) -> str:
     """입력 순서대로 커밋 ID, 작성자, 시간, 메시지를 출력 문자열로 만든다."""
     # 각 커밋을 두 줄(기본 정보, 메시지)로 만들고 줄바꿈으로 연결한다.
-    return '\n'.join(f'commit {node.hash} ({node.author}, {node.timestamp.isoformat()})\n'
-                     f'{node.message}' for node in nodes)
+    return '\n'.join(
+        f'commit {node.hash} ({node.author}, {node.timestamp.isoformat()})\n'
+        f'{node.message}'
+        for node in nodes
+    )
 
 
 class MiniGit:
@@ -36,6 +41,7 @@ class MiniGit:
 
     # 한 세션은 저장소 객체를 하나 관리한다. INIT 전에는 저장소가 없다.
     def __init__(self) -> None:
+        """저장소가 아직 없는 명령 세션을 생성한다."""
         self.repo: Repository | None = None
 
     def execute(self, line: str) -> str:
@@ -58,66 +64,96 @@ class MiniGit:
         cmd = cmd.upper()
         if cmd not in ARG_COUNTS:
             return 'Unknown command: ' + cmd
-        # 2. 개수, 공백 인자, 옵션을 검사한 후에만 상태 변경 명령을 실행한다.
-        if len(args) not in ARG_COUNTS[cmd] or any(not arg.strip() for arg in args):
+        # 입력 검증이 성공해야 저장소 상태를 변경할 수 있다.
+        if not self._valid_args(cmd, args):
             return 'Invalid args'
-        if cmd == 'LOG' and args and args[0] not in SORT_KEYS:
-            return 'Invalid args'
-        # --author 옵션에 이름이 비어 있다면 검색하지 않고 오류를 반환한다.
-        if cmd == 'SEARCH':
-            query = args[0]
-            if query == '--author' or (query.startswith(AUTHOR_OPTION)
-                                      and not query[len(AUTHOR_OPTION):].strip()):
-                return 'Invalid args'
-        # 초기화는 기존 이력을 비우지만 세션 내 ID 중복 방지 규칙은 유지한다.
-        # 3. INIT은 처음에는 Repository를 만들고 이후에는 기존 객체를 초기화한다.
-        # 재초기화 때도 커밋 ID 발급 카운터는 유지된다.
         if cmd == 'INIT':
-            if self.repo is None:
-                self.repo = Repository(args[0])
-            else:
-                self.repo.reset(args[0])
-            return f'Initialized repository.\nCurrent branch: main\nCurrent user: {self.repo.author}'
+            return self._initialize(args[0])
         if self.repo is None:
             return 'Repository not initialized'
+        return self._execute_command(self.repo, cmd, args)
 
-        # 4. 검증을 마친 명령을 실제 기능을 가진 저장소/그래프 모듈로 전달한다.
-        # CLI는 입력과 출력, Repository는 상태 관리에 집중하도록 책임을 나눈다.
-        repo = self.repo
-        # 브랜치(Branch)는 특정 커밋을 가리키는 이름이다. 생성과 전환은 별개이다.
+    @staticmethod
+    def _valid_args(cmd: str, args: list[str]) -> bool:
+        """등록된 명령의 인자 개수, 공백, 옵션을 검사한다."""
+        if len(args) not in ARG_COUNTS[cmd]:
+            return False
+        if any(not arg.strip() for arg in args):
+            return False
+        if cmd == 'LOG':
+            return not args or args[0] in SORT_KEYS
+        if cmd == 'SEARCH':
+            query = args[0]
+            # --author 옵션에 이름이 없으면 오류로 처리한다.
+            if query == '--author':
+                return False
+            if query.startswith(AUTHOR_OPTION):
+                return bool(query[len(AUTHOR_OPTION):].strip())
+        return True
+
+    def _initialize(self, author: str) -> str:
+        """저장소를 초기화하되 재초기화 때 ID 순번은 유지한다."""
+        if self.repo is None:
+            self.repo = Repository(author)
+        else:
+            self.repo.reset(author)
+        return (
+            'Initialized repository.\nCurrent branch: main\n'
+            f'Current user: {self.repo.author}'
+        )
+
+    def _execute_command(
+        self, repo: Repository, cmd: str, args: list[str]
+    ) -> str:
+        """검증된 명령을 저장소 또는 그래프 기능으로 전달한다."""
+        # 브랜치는 커밋을 가리키는 이름이며 생성과 전환은 별개이다.
         if cmd == 'BRANCH':
-            try:
-                repo.branch(args[0])
-            except ValueError as error:
-                return str(error)
-            return 'Created branch: ' + args[0]
-        # SWITCH는 현재 브랜치(HEAD)를 바꾼다. 커밋 데이터 자체는 이동하지 않는다.
+            return self._change_branch(repo.branch, args[0], 'Created')
         if cmd == 'SWITCH':
-            try:
-                repo.switch(args[0])
-            except ValueError as error:
-                return str(error)
-            return 'Switched to branch: ' + args[0]
-        # COMMIT은 현재 브랜치 끝에 새 커밋을 연결하고 그 ID를 화면에 보여 준다.
+            return self._change_branch(repo.switch, args[0], 'Switched to')
+        # 새 커밋은 현재 브랜치의 마지막 위치에 연결된다.
         if cmd == 'COMMIT':
             node = repo.commit(args[0])
             return f'[{repo.head} {node.hash}] {node.message}'
         if cmd == 'LOG':
-            # 기본 로그와 기준별 정렬 로그는 서로 다른 요구사항이다.
-            # 옵션 없음: 부모를 자식보다 먼저 출력하는 위상 정렬(Topological Sort).
-            # 옵션 있음: 날짜/작성자 기준의 병합 정렬. 부모 우선은 별도 보장하지 않는다.
-            if args:
-                return format_log(merge_sort(list(repo.commits.values()), SORT_KEYS[args[0]]))
-            return format_log(parent_first(repo.commits))
+            return self._log(repo, args)
         if cmd == 'SEARCH':
             return self._search(repo, args[0])
-        # PATH는 양방향 연결의 최단 경로, ANCESTORS는 부모 방향의 모든 조상을 찾는다.
-        # 존재하지 않는 커밋 ID는 그래프 함수에서 KeyError로 알려 준다.
+        return self._walk_graph(repo, cmd, args)
+
+    @staticmethod
+    def _change_branch(
+        action: Callable[[str], None], name: str, verb: str
+    ) -> str:
+        """브랜치 명령의 공통 오류 처리와 결과 출력을 수행한다."""
+        try:
+            action(name)
+        except ValueError as error:
+            return str(error)
+        return f'{verb} branch: {name}'
+
+    @staticmethod
+    def _log(repo: Repository, args: list[str]) -> str:
+        """기본은 부모 우선, 옵션은 지정 기준의 안정 정렬로 출력한다."""
+        # 옵션이 있을 때는 부모 순서를 별도로 보장하지 않는다.
+        if args:
+            nodes = merge_sort(
+                list(repo.commits.values()), SORT_KEYS[args[0]]
+            )
+        else:
+            nodes = parent_first(repo.commits)
+        return format_log(nodes)
+
+    @staticmethod
+    def _walk_graph(repo: Repository, cmd: str, args: list[str]) -> str:
+        """PATH 또는 ANCESTORS의 결과와 미등록 ID 오류를 표현한다."""
+        # PATH는 양방향 최단 경로, ANCESTORS는 부모 방향 탐색이다.
         try:
             if cmd == 'PATH':
                 result = shortest_path(repo.commits, *args)
                 return 'No path' if result is None else 'Path: ' + result
-            return '\n'.join(ancestors(repo.commits, args[0])) or '(no ancestors)'
+            result = ancestors(repo.commits, args[0])
+            return '\n'.join(result) or '(no ancestors)'
         except KeyError as error:
             return 'Unknown commit: ' + error.args[0]
 
@@ -132,12 +168,17 @@ class MiniGit:
         # 결과가 비어 있는 경우와 ID·메시지를 보여 주는 경우를 구분한다.
         if not nodes:
             return 'Found 0 commits'
-        return '\n'.join([f'Found {len(nodes)} commits:']
-                         + [f'{node.hash}: {node.message}' for node in nodes])
+        return '\n'.join(
+            [f'Found {len(nodes)} commits:']
+            + [f'{node.hash}: {node.message}' for node in nodes]
+        )
 
 
-def repl(git: MiniGit | None = None, reader: Callable[[str], str] = input,
-         writer: Callable[[str], None] = print) -> None:
+def repl(
+    git: MiniGit | None = None,
+    reader: Callable[[str], str] = input,
+    writer: Callable[[str], None] = print,
+) -> None:
     """반복 입력 실행(REPL): 종료 명령 또는 입력 종료까지 결과를 출력한다."""
     # 읽기-실행-출력 반복(REPL, Read-Eval-Print Loop).
     # reader와 writer를 인자로 받을 수 있어 키보드 없이도 시험할 수 있다.

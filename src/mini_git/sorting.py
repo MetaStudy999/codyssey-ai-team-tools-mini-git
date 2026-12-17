@@ -1,3 +1,5 @@
+"""표준 정렬 함수 대신 직접 구현한 안정 병합 정렬을 제공한다."""
+
 from typing import Any, Callable, Sequence, TypeVar
 
 # 타입 변수(TypeVar)는 함수가 커밋, 숫자 등 여러 종류의 항목을 받을 수 있게 한다.
